@@ -1,0 +1,132 @@
+/* POI metadata: coordinates, Wikipedia links, photos, rough per-person prices (PHP).
+   Photos: Wikimedia Commons via Wikipedia lead images. Prices are deliberately rough. */
+window.POI_META = (() => {
+  const wiki = s => `https://en.wikipedia.org/wiki/${s}`;
+  const search = q => `https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(q)}`;
+  const P = {
+    bohol: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Chocolate_Hills_Bohol.JPG/1280px-Chocolate_Hills_Bohol.JPG",
+    panglao: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Panglao_coast%2C_Alona_Beach_from_air_%28Panglao%2C_Bohol%3B_01-09-2023%29.jpg/1280px-Panglao_coast%2C_Alona_Beach_from_air_%28Panglao%2C_Bohol%3B_01-09-2023%29.jpg",
+    alona: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Alona_Beach_Overview.jpg/1280px-Alona_Beach_Overview.jpg",
+    anda: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Anda_Bohol_1.JPG/1280px-Anda_Bohol_1.JPG",
+    cabilao: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Cabilao_Island_1.jpg/1280px-Cabilao_Island_1.jpg",
+    baclayon: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Baclayon_Bohol_Chch.jpg/1280px-Baclayon_Bohol_Chch.jpg",
+    balicasag: "https://upload.wikimedia.org/wikipedia/commons/d/d0/Balicasag_Island%2C_Panglao%2C_Bohol_1.jpg",
+    virgin: "https://upload.wikimedia.org/wikipedia/commons/d/dd/Beautiful_Virgin_Island_Sunset.jpg",
+    tarsier: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Philippine_tarsier_%28Carlito_syrichta_fraterculus%29_Bohol.jpg/1280px-Philippine_tarsier_%28Carlito_syrichta_fraterculus%29_Bohol.jpg",
+    camiguin: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Timpoong_and_Hibok-Hibok_Natural_Monument_in_Camiguin_-_Allan_Jay_Quesada.jpg/1280px-Timpoong_and_Hibok-Hibok_Natural_Monument_in_Camiguin_-_Allan_Jay_Quesada.jpg",
+    hibok: "https://upload.wikimedia.org/wikipedia/commons/c/cb/Mount_Hibok_Hibok.jpg",
+    whiteIsland: "https://upload.wikimedia.org/wikipedia/commons/c/c4/The_White_Island_of_Camiguin.jpg",
+    sunken: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Sunken_Cemetery_-_Camiguin_-_panoramio.jpg/1280px-Sunken_Cemetery_-_Camiguin_-_panoramio.jpg",
+    mantigue: "https://upload.wikimedia.org/wikipedia/commons/9/9f/White_Beach_in_Mantigue_Island%2C_Camiguin.jpg",
+    guinsiliban: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/GUINSILIBAN_PORT.jpg/1280px-GUINSILIBAN_PORT.jpg",
+    tuasan: "https://upload.wikimedia.org/wikipedia/commons/b/ba/Tuasan_Falls_plunge_pool.jpg",
+    kawasan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Kawasan_Falls_Level_1%2C_Badian%2C_Cebu_in_2026.jpg/1280px-Kawasan_Falls_Level_1%2C_Badian%2C_Cebu_in_2026.jpg",
+    badian: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/The_Badian_Highlands_Sunset.jpg/1280px-The_Badian_Highlands_Sunset.jpg",
+    moalboal: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Moalboal_2025-07-05_021.jpg/1280px-Moalboal_2025-07-05_021.jpg",
+    cebu: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Osme%C3%B1a_Peak%2C_Cebu%2C_Philippines.jpg/1280px-Osme%C3%B1a_Peak%2C_Cebu%2C_Philippines.jpg",
+    osmena: "https://upload.wikimedia.org/wikipedia/commons/0/05/Osme%C3%B1a_Peak_%28Mantalongon%2C_Dalaguete%2C_Cebu%3B_01-20-2023%29.jpg",
+    elnido: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/El_Nido_Bay_December_2018.jpg/1280px-El_Nido_Bay_December_2018.jpg",
+    bigLagoon: "https://upload.wikimedia.org/wikipedia/commons/a/a5/Big_Lagoon_at_El_Nido%2C_Palawan%2C_Philippines.jpg",
+    nacpan: "https://upload.wikimedia.org/wikipedia/commons/2/21/Nacpan_Beach_Coastal_Landscape.jpg",
+    duli: "https://upload.wikimedia.org/wikipedia/commons/d/dc/Duli_beach_can_surprise_with_strong_rip_currents_-_panoramio.jpg",
+    portBarton: "https://upload.wikimedia.org/wikipedia/commons/b/b9/Port_Barton%2C_Boats%2C_Palawan%2C_Philippines.jpg",
+    fort: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Fuerza_de_Sta._Isabel_Taytay.jpg/1280px-Fuerza_de_Sta._Isabel_Taytay.jpg",
+    taytay: "https://upload.wikimedia.org/wikipedia/commons/9/94/Village_in_Taytay.JPG",
+    kayangan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Cayangan_Lake%2C_Coron_Islands%2C_Philippines_-_panoramio.jpg/1280px-Cayangan_Lake%2C_Coron_Islands%2C_Philippines_-_panoramio.jpg",
+    twin: "https://upload.wikimedia.org/wikipedia/commons/8/82/Twin_Lagoon_Coron_Palawan.jpg",
+    maquinit: "https://upload.wikimedia.org/wikipedia/commons/b/b6/Maquinit_Hotspring_-_Mainit_na_Bukal_ng_Maquinit_-_Hotspring_in_Coron%2C_Palawan%2C_Philippines.jpg",
+    siete: "https://upload.wikimedia.org/wikipedia/commons/d/d6/Siete_Pecados_%28Coron%2C_Palawan%3B_03-16-2024%29.jpg",
+    blackIsland: "https://upload.wikimedia.org/wikipedia/commons/1/1b/Black_Island_Coron_Palawan.jpg",
+    malcapuya: "https://upload.wikimedia.org/wikipedia/commons/6/67/Malcapuya_Island%2C_Palawan%2C_Philippines.jpg",
+    coronIsland: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Coron_island_-_Straight_out_of_a_dream.jpg/960px-Coron_island_-_Straight_out_of_a_dream.jpg",
+    coronSkyline: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Coron_skyline_Tapyas_%28Coron%2C_Palwan%3B_03-16-2024%29.jpg/1280px-Coron_skyline_Tapyas_%28Coron%2C_Palwan%3B_03-16-2024%29.jpg",
+    busuanga: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Cambaya_Beach%2C_Busuanga.jpg/1280px-Cambaya_Beach%2C_Busuanga.jpg",
+    culion: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Municipality_of_Culion_outlook_from_local_hillside.jpg/1280px-Municipality_of_Culion_outlook_from_local_hillside.jpg",
+    intramuros: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Baluartillo_de_San_Jos%C3%A9%2C_Manila%2C_Filipinas%2C_2023-08-26%2C_DD_41.jpg/1280px-Baluartillo_de_San_Jos%C3%A9%2C_Manila%2C_Filipinas%2C_2023-08-26%2C_DD_41.jpg",
+    binondo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Binondo_Skyline_and_Mapua_University%2C_Manila%2C_May_2025.jpg/1280px-Binondo_Skyline_and_Mapua_University%2C_Manila%2C_May_2025.jpg",
+    museum: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/National_Museum_of_Fine_Arts_2026.jpg/1280px-National_Museum_of_Fine_Arts_2026.jpg",
+    paco: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Parque_Paco%2C_Manila%2C_Filipinas%2C_2023-08-26%2C_DD_68-70_HDR.jpg/1280px-Parque_Paco%2C_Manila%2C_Filipinas%2C_2023-08-26%2C_DD_68-70_HDR.jpg",
+    chinese: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/MCCjf300_05.JPG/1280px-MCCjf300_05.JPG",
+    escolta: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Ph-mm-manila-binondo-escolta_-_east_end_%282014%29.JPG/1280px-Ph-mm-manila-binondo-escolta_-_east_end_%282014%29.JPG",
+    moa: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/SM_Mall_of_Asia%2C_Pasay%2C_Sep_2025_%281%29.jpg/1280px-SM_Mall_of_Asia%2C_Pasay%2C_Sep_2025_%281%29.jpg",
+    film: "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2f/Manila_Film_Center_%28Pasay%3B_12-13-2020%29.jpg/1280px-Manila_Film_Center_%28Pasay%3B_12-13-2020%29.jpg",
+    manila: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Cityscape_of_Manila%2C_2025_%2801%29.jpg/1280px-Cityscape_of_Manila%2C_2025_%2801%29.jpg"
+  };
+
+  return {
+    bohol: {
+      "Chocolate Hills": { c: [9.9167, 124.1667], w: wiki("Chocolate_Hills"), p: P.bohol, price: 100 },
+      "Balicasag Island": { c: [9.5167, 123.6833], w: wiki("Balicasag"), p: P.balicasag, price: 1500 },
+      "Virgin Island": { c: [9.55, 123.83], w: search("Virgin Island Panglao"), p: P.virgin, price: 500 },
+      "Tarsier Sanctuary (Corella)": { c: [9.6833, 123.9167], w: wiki("Philippine_tarsier"), p: P.tarsier, price: 150 },
+      "Dumaluan Beach": { c: [9.55, 123.783], w: wiki("Panglao,_Bohol"), p: P.panglao, price: 100 },
+      "Alona Beach": { c: [9.5486, 123.7708], w: wiki("Alona_Beach"), p: P.alona, price: 0 },
+      "Anda / Quinale Beach": { c: [9.744, 124.576], w: wiki("Anda,_Bohol"), p: P.anda, price: 300 },
+      "Pamilacan Island": { c: [9.493, 123.924], w: wiki("Pamilacan"), p: P.panglao, price: 1200 },
+      "Cabilao Island": { c: [9.8778, 123.7722], w: wiki("Cabilao_Island"), p: P.cabilao, price: 1500 },
+      "Alicia Panoramic Park": { c: [9.8957, 124.4415], w: wiki("Alicia,_Bohol"), p: P.bohol, price: 50 },
+      "Lamanok Island": { c: [9.75, 124.55], w: search("Lamanok Island Bohol"), p: P.anda, price: 300 },
+      "Baclayon ancestral houses": { c: [9.6227, 123.9135], w: wiki("Baclayon"), p: P.baclayon, price: 100 }
+    },
+    camiguin: {
+      "Hibok-Hibok trek": { c: [9.2006, 124.6681], w: wiki("Mount_Hibok-Hibok"), p: P.hibok, price: 1500, heavy: true },
+      "White Island": { c: [9.25, 124.65], w: search("White Island Camiguin"), p: P.whiteIsland, price: 400 },
+      "Binangawan Falls": { c: [9.15, 124.75], w: search("Binangawan Falls"), p: P.camiguin, price: 500, heavy: true },
+      "Tuasan Falls": { c: [9.2, 124.75], w: search("Tuasan Falls"), p: P.tuasan, price: 100 },
+      "Sunken Cemetery": { c: [9.2068, 124.6330], w: wiki("Sunken_Cemetery"), p: P.sunken, price: 100 },
+      "Gui-ob Church Ruins": { c: [9.2, 124.7], w: search("Gui-ob Church Ruins"), p: P.camiguin, price: 50 },
+      "Taguines Lagoon": { c: [9.15, 124.75], w: search("Taguines Lagoon"), p: P.camiguin, price: 100 },
+      "Mantigue Island": { c: [9.1717, 124.8253], w: wiki("Mantigue_Island"), p: P.mantigue, price: 800 },
+      "Old Spanish Watchtower": { c: [9.098, 124.786], w: wiki("Guinsiliban"), p: P.guinsiliban, price: 50 },
+      "Bura Soda Spring": { c: [9.15, 124.75], w: search("Bura Soda Spring Camiguin"), p: P.camiguin, price: 50 },
+      "Sto. Niño Cold Spring": { c: [9.15, 124.75], w: search("Sto Nino Cold Spring Camiguin"), p: P.camiguin, price: 50 },
+      "Minsua View Deck": { c: [9.2, 124.7], w: search("Minsua View Deck Camiguin"), p: P.camiguin, price: 0 },
+      "Spanish Watchtower": { c: [9.098, 124.786], w: wiki("Guinsiliban"), p: P.guinsiliban, price: 50 }
+    },
+    cebu: {
+      "Alegria canyoning (Wonderfalls)": { c: [9.7167, 123.3333], w: wiki("Alegria,_Cebu"), p: P.kawasan, price: 1800, heavy: true },
+      "Kawasan canyoning": { c: [9.8, 123.3667], w: wiki("Kawasan_Falls"), p: P.kawasan, price: 1500, heavy: true },
+      "Osmeña Peak": { c: [9.8, 123.4], w: search("Osmeña Peak"), p: P.osmena, price: 100, heavy: true },
+      "Moalboal sardine run": { c: [9.95, 123.3667], w: wiki("Moalboal"), p: P.moalboal, price: 300 },
+      "Lambug Beach": { c: [9.8667, 123.3667], w: wiki("Badian,_Cebu"), p: P.badian, price: 50 },
+      "Zaragosa Island": { c: [9.85, 123.35], w: search("Zaragosa Island Cebu"), p: P.badian, price: 800 },
+      "Alegria highlands": { c: [9.7167, 123.3333], w: wiki("Alegria,_Cebu"), p: P.badian, price: 0 },
+      "Badian coastline": { c: [9.8667, 123.3667], w: wiki("Badian,_Cebu"), p: P.badian, price: 0 }
+    },
+    elnido: {
+      "Tour A (Big/Small Lagoon)": { c: [11.1833, 119.3167], w: search("Big Lagoon El Nido"), p: P.bigLagoon, price: 1500, heavy: true },
+      "Tour C (Hidden Beach, Matinloc)": { c: [11.1833, 119.2833], w: wiki("Matinloc_Island"), p: P.elnido, price: 1500, heavy: true },
+      "Tour D (Cadlao, Paradise, Bukal)": { c: [11.2, 119.3], w: wiki("Cadlao_Island"), p: P.elnido, price: 1200, heavy: true },
+      "Nacpan Beach": { c: [11.2833, 119.4333], w: search("Nacpan Beach"), p: P.nacpan, price: 100 },
+      "Duli Beach": { c: [11.3, 119.45], w: search("Duli Beach El Nido"), p: P.duli, price: 100 },
+      "Taytay Fort Santa Isabel": { c: [10.8283, 119.5178], w: wiki("Fort_Santa_Isabel"), p: P.fort, price: 50 },
+      "Port Barton": { c: [10.8, 119.4], w: search("Port Barton Palawan"), p: P.portBarton, price: 2000 },
+      "Taytay": { c: [10.82, 119.52], w: wiki("Taytay,_Palawan"), p: P.taytay, price: 0 },
+      "Cadlao Island": { c: [11.18, 119.39], w: wiki("Cadlao_Island"), p: P.elnido, price: 1200 },
+      "Старые дома El Nido town": { c: [11.1949, 119.401], w: wiki("El_Nido,_Palawan"), p: P.elnido, price: 0 }
+    },
+    coron: {
+      "Kayangan Lake": { c: [11.9541, 120.2243], w: wiki("Kayangan_Lake"), p: P.kayangan, price: 2000, heavy: true },
+      "Twin Lagoon": { c: [12.05, 120.2], w: search("Twin Lagoon Coron"), p: P.twin, price: 2000, heavy: true },
+      "Siete Pecados": { c: [12.05, 120.2], w: search("Siete Pecados Coron"), p: P.siete, price: 500 },
+      "Maquinit Hot Spring": { c: [12.0, 120.2], w: search("Maquinit Hot Spring"), p: P.maquinit, price: 300 },
+      "Black Island (Malajon)": { c: [12.2, 120.4], w: search("Black Island Palawan"), p: P.blackIsland, price: 2500, heavy: true },
+      "Culion": { c: [11.89, 120.022], w: wiki("Culion"), p: P.culion, price: 800 },
+      "Malcapuya / Banana / Bulog Dos": { c: [11.8, 120.3], w: search("Malcapuya Island"), p: P.malcapuya, price: 1800, heavy: true },
+      "Black Island": { c: [12.2, 120.4], w: search("Black Island Palawan"), p: P.blackIsland, price: 2500 },
+      "Concepcion Falls": { c: [12.2, 120.4], w: wiki("Busuanga,_Palawan"), p: P.busuanga, price: 300 },
+      "Culion heritage buildings": { c: [11.89, 120.022], w: wiki("Culion"), p: P.culion, price: 300 },
+      "Culion Museum": { c: [11.89, 120.022], w: wiki("Culion"), p: P.culion, price: 200 }
+    },
+    manila: {
+      "Intramuros / Fort Santiago": { c: [14.589, 120.975], w: wiki("Intramuros"), p: P.intramuros, price: 200 },
+      "Binondo food crawl": { c: [14.6, 120.967], w: wiki("Binondo"), p: P.binondo, price: 500 },
+      "National Museum": { c: [14.5869, 120.9812], w: wiki("National_Museum_of_Fine_Arts_(Manila)"), p: P.museum, price: 0 },
+      "Paco Park": { c: [14.5812, 120.9889], w: wiki("Paco_Park"), p: P.paco, price: 50 },
+      "Chinese Cemetery": { c: [14.6325, 120.9847], w: wiki("Manila_Chinese_Cemetery"), p: P.chinese, price: 200 },
+      "Escolta": { c: [14.5978, 120.9785], w: wiki("Escolta"), p: P.escolta, price: 0 },
+      "SM Mall of Asia / Greenbelt": { c: [14.535, 120.9819], w: wiki("SM_Mall_of_Asia"), p: P.moa, price: 0 },
+      "Manila Film Center / Paco Railway": { c: [14.5506, 120.9819], w: wiki("Manila_Film_Center"), p: P.film, price: 0, skip: true }
+    }
+  };
+})();
