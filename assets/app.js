@@ -800,6 +800,7 @@
     saveRouteDraft();
     saveCustomPlan(plan);
     ensureCustomOption();
+    currentRoute = "custom";
     const mySel = $("#myPlanRoute");
     if (mySel) mySel.value = "custom";
     if (map) {
@@ -822,6 +823,7 @@
     saveRouteDraft();
     routeMessage = "Вернулись к рекомендуемым 4 базам: Бохол 5, Себу-юг 3, Эль-Нидо 3, Корон 2.";
     myPlanRoute = "base";
+    currentRoute = "base";
     const mySel = $("#myPlanRoute");
     if (mySel) mySel.value = "base";
     ensureCustomOption();
