@@ -1,5 +1,8 @@
 # Филиппины 2027 — план Миши и Кати
 
+Живой сайт: **https://smirnov-ms.github.io/philippines-2027/**  
+Репозиторий: **https://github.com/Smirnov-MS/philippines-2027**
+
 Интерактивный HTML-план поездки 7–22 февраля 2027: маршрут по 3–4 базам, карта,
 острова, выбор активностей, автокалендарь, логистика, бюджет, сравнение и чек-лист.
 
@@ -26,23 +29,24 @@ python -m http.server 8123
 
 ## GitHub Pages
 
-Репозиторий уже содержит workflow `.github/workflows/pages.yml`. Он собирает
-только сайт (`index.html`, `memos.html`, `assets/`, `.nojekyll`) и публикует
-через GitHub Actions, не выкладывая заметки, ZIP и секреты.
+Деплой уже настроен. Workflow `.github/workflows/pages.yml` собирает только сайт
+(`index.html`, `memos.html`, `assets/`, `.nojekyll`) и публикует через GitHub
+Actions, не выкладывая заметки, ZIP и секреты.
 
-1. Создайте репозиторий на GitHub, например `philippines-2027` (можно приватный —
-   Pages всё равно опубликует сайт).
-2. Добавьте remote и запушьте ветку `main`:
+- Репозиторий: `https://github.com/Smirnov-MS/philippines-2027`
+- Сайт: `https://smirnov-ms.github.io/philippines-2027/`
+- Pages: Source = GitHub Actions, `build_type: workflow`
+- После изменений достаточно `git push origin main` — workflow пересоберёт сайт.
 
-   ```bash
-   git remote add origin https://github.com/<USERNAME>/philippines-2027.git
-   git branch -M main
-   git push -u origin main
-   ```
+Если нужно пересоздать репозиторий:
 
-3. В GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-4. После первого запуска workflow сайт будет доступен по адресу
-   `https://<USERNAME>.github.io/philippines-2027/`.
+```bash
+git remote set-url origin https://github.com/<USERNAME>/philippines-2027.git
+git branch -M main
+git push -u origin main
+```
+
+Затем **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ### Важно про пароль
 

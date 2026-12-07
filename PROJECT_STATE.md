@@ -101,14 +101,14 @@ QA: Playwright Chromium, Pixel 5 + медленная сеть/CPU 6x; вкла�
 - JS проверен `node --check`; консоль чистая; 9 вкладок и 5 памяток работают.
 
 ## Деплой
-### GitHub Pages (подготовлено, не опубликовано)
-- Локальный git-репозиторий создан, ветка `main`, baseline-коммит есть.
-- Remote: `https://github.com/Smirnov-MS/philippines-2027.git` (username `pukkaras` в GitHub API не найден; git config указывает на Smirnov-MS).
-- Workflow: `.github/workflows/pages.yml` собирает `_site` только из `index.html`, `memos.html`, `assets/`, `.nojekyll`.
-- В GitHub нужно: Settings → Pages → Source: GitHub Actions.
-- Ожидаемый URL: `https://smirnov-ms.github.io/philippines-2027/`.
-- **Блокер:** GitHub не принимает пароль аккаунта для git push с 2021 года. Нужен Personal Access Token (Contents/Actions/Pages = RW). Пароль лежит локально в `secrets/github.txt`, но для пуша не подходит.
-- Пока токена нет — сайт остаётся на старом ship.page (см. ниже).
+### GitHub Pages — опубликовано
+- URL: https://smirnov-ms.github.io/philippines-2027/
+- Репозиторий: https://github.com/Smirnov-MS/philippines-2027
+- Ветка: `main`. Workflow: `.github/workflows/pages.yml` собирает `_site` только из `index.html`, `memos.html`, `assets/`, `.nojekyll`.
+- Pages включён через API (`build_type: workflow`), первый успешный run: 47883796336.
+- Токен: classic PAT с `repo` + `workflow`, лежит локально в `secrets/github.txt` (в git не попадает, срок до 06.01.2027).
+- Важно: GitHub не принимает пароль аккаунта для git push с 2021 года; нужен PAT. Fine-grained токен без `administration` не может создать репозиторий.
+- Проверено на живом URL: 9 вкладок, 7 островов, 6 пляжных баннеров, конструктор маршрута, мобильный Pixel 5, консоль чистая.
 
 ### Старый ship.page
 - URL: https://equal-snail-pdsaa.ship.place/
@@ -122,7 +122,6 @@ QA: Playwright Chromium, Pixel 5 + медленная сеть/CPU 6x; вкла�
 
 ## Что не сделано / проверить
 - Катя ещё не согласовала новый маршрут на 4 базы.
-- GitHub: нет PAT → push и включение Pages не выполнены.
 - Паром Бохол–Себу: подтвердить OceanJet на 13.02.2027, время и багаж.
 - Категория A: успевает ли; если нет — водитель/машина B+IDP на Бохоле.
 - Виртуальная карта «Плати по всему миру»: BIN, 3DS, тесты Agoda → Trip.com → Cebgo/PAL → 12Go.
