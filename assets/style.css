@@ -400,3 +400,74 @@ details.acc .acc-body li { margin: 5px 0; }
 
 /* Tailwind CDN also defines .container; keep our width */
 .container { width: min(1280px, calc(100% - 32px)) !important; max-width: none !important; margin-inline: auto; }
+
+/* ---------- route builder ---------- */
+.nav-scroll { scroll-behavior: smooth; touch-action: pan-x; }
+.nav-btn, .island-tab, .route-preset, .route-stepper button, .poi-check { touch-action: manipulation; }
+.btn-ghost.active { border-color: rgba(34,211,238,.45); color: #a5f3fc; background: rgba(34,211,238,.10); }
+.btn-primary:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+.route-builder-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.route-builder-score { text-align: right; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,.035); min-width: 128px; }
+.route-builder-score b { display: block; font-size: 20px; line-height: 1.1; letter-spacing: -.03em; }
+.route-builder-score span { font-size: 10.5px; font-weight: 700; }
+.route-builder-score .ok, .route-remaining.ok { color: #a7f3d0; }
+.route-builder-score .warn, .route-remaining.warn { color: #fde68a; }
+.route-presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 14px; }
+.route-preset { text-align: left; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,.03); color: #d4d4d8; }
+.route-preset:hover { border-color: rgba(34,211,238,.35); background: rgba(255,255,255,.055); }
+.route-preset.active { border-color: rgba(34,211,238,.55); background: linear-gradient(180deg, rgba(34,211,238,.12), rgba(255,255,255,.025)); }
+.route-preset b { display: block; font-size: 12px; color: #f4f4f5; }
+.route-preset span { display: inline-block; margin-top: 3px; font-size: 9.5px; color: #67e8f9; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; }
+.route-preset i { display: block; margin-top: 4px; font-style: normal; font-size: 10.5px; color: #a1a1aa; }
+.route-island-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 14px; }
+.route-island { padding: 11px 12px; border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,.025); }
+.route-island.on { border-color: rgba(34,211,238,.38); background: rgba(34,211,238,.055); }
+.route-island-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.route-check { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font-size: 12.5px; font-weight: 750; }
+.route-check input { accent-color: #22d3ee; width: 14px; height: 14px; }
+.route-x, .route-add { width: 24px; height: 24px; border-radius: 50%; font-size: 15px; line-height: 1; display: grid; place-items: center; flex: 0 0 auto; }
+.route-x { border: 1px solid rgba(251,113,133,.30); background: rgba(251,113,133,.08); color: #fda4af; }
+.route-add { border: 1px solid rgba(34,211,238,.30); background: rgba(34,211,238,.08); color: #a5f3fc; }
+.route-x:hover { background: rgba(251,113,133,.18); }
+.route-add:hover { background: rgba(34,211,238,.18); }
+.route-island-sub { margin-top: 4px; font-size: 10px; color: #a1a1aa; }
+.route-island-beach { margin-top: 3px; font-size: 10px; color: #67e8f9; }
+.route-stepper { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 3px; border-radius: 999px; border: 1px solid var(--border); background: rgba(9,9,11,.35); }
+.route-stepper button { width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06); color: #e4e4e7; font-size: 15px; line-height: 1; display: grid; place-items: center; }
+.route-stepper button:hover { background: rgba(34,211,238,.16); border-color: rgba(34,211,238,.35); }
+.route-stepper span { font-size: 10.5px; color: #d4d4d8; min-width: 46px; text-align: center; }
+.route-island-off { margin-top: 7px; font-size: 10px; color: #71717a; }
+.route-builder-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.08); }
+.route-remaining { font-size: 11.5px; font-weight: 700; }
+@media (max-width: 640px) {
+  .route-builder-score { text-align: left; }
+  .route-builder-foot .btn-primary, .route-builder-foot .btn-ghost { flex: 1 1 auto; }
+}
+
+/* ---------- beach day ---------- */
+.beach-day-banner {
+  display: grid; grid-template-columns: 360px 1fr; gap: 14px; align-items: stretch;
+  padding: 12px; border-radius: 18px;
+  border: 1px solid rgba(34,211,238,.26);
+  background: linear-gradient(120deg, rgba(34,211,238,.10), rgba(251,191,36,.06));
+}
+.beach-day-photo { position: relative; margin: 0; border-radius: 13px; overflow: hidden; background: #111318; min-height: 190px; }
+.beach-day-photo img { width: 100%; height: 100%; object-fit: cover; display: block; position: absolute; inset: 0; }
+.beach-day-photo figcaption { position: absolute; right: 8px; bottom: 7px; padding: 3px 7px; border-radius: 999px; font-size: 9px; color: #e4e4e7; background: rgba(9,9,11,.68); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(4px); }
+.beach-day-copy { padding: 8px 6px; display: flex; flex-direction: column; justify-content: center; }
+.beach-day-copy h4 { margin: 8px 0 4px; font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+.beach-day-copy p { margin: 0; font-size: 12.5px; color: #c4c4cc; max-width: 70ch; }
+.beach-day-banner.selected { border-color: rgba(34,211,238,.62); box-shadow: 0 0 0 1px rgba(34,211,238,.20), 0 12px 35px rgba(34,211,238,.08); }
+.beach-day-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.08); }
+.beach-day-actions .poi-price { margin-left: 0; }
+.beach-pill {
+  display: inline-flex; align-items: center; gap: 4px; vertical-align: middle;
+  padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 800;
+  color: #fde68a; background: rgba(251,191,36,.12); border: 1px solid rgba(251,191,36,.28);
+}
+@media (max-width: 900px) { .beach-day-banner { grid-template-columns: 1fr; } .beach-day-photo { min-height: 180px; } }
+@media (max-width: 640px) {
+  .beach-day-banner { padding: 10px; }
+  .beach-day-copy { padding: 4px 2px; }
+  .beach-day-photo { min-height: 165px; }
+}

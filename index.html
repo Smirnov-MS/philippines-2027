@@ -4,13 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Филиппины 2027 · Миша и Катя · маршрут на 15 ночей</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2367e8f9'/%3E%3Ctext x='32' y='43' font-size='27' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23061014'%3EPH%3C/text%3E%3C/svg%3E">
   <meta name="description" content="Интерактивный план поездки на Филиппины 7–22 февраля 2027: маршрут, карта, острова, календарь, логистика, бюджет и сравнение вариантов.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="assets/style.css">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com" defer></script>
   <style>
     .brand-mark {
       width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center;
@@ -104,6 +105,43 @@
     .globe-toggle:hover { border-color: rgba(34,211,238,.4); }
     @media (max-width: 640px) { .globe-wrap #globeViz { height: 340px; } }
   </style>
+  <!-- Лёгкий обработчик вкладок: ставится до body и работает даже пока
+       тяжёлые CDN-скрипты ещё грузятся. На медленном телефоне «Острова»
+       открываются сразу, а не через 10–30 секунд. -->
+  <script>
+    (function () {
+      var wanted = null;
+      var observer = null;
+      function activate(id) {
+        wanted = id;
+        document.querySelectorAll(".nav-btn[data-tab]").forEach(function (b) {
+          b.classList.toggle("active", b.dataset.tab === id);
+        });
+        var panel = document.getElementById("panel-" + id);
+        if (panel) {
+          document.querySelectorAll(".tab-panel").forEach(function (p) {
+            p.classList.toggle("active", p.id === "panel-" + id);
+          });
+          try { history.replaceState(null, "", "#" + id); } catch (e) { location.hash = id; }
+          window.scrollTo(0, 0);
+          if (observer) { observer.disconnect(); observer = null; }
+        }
+      }
+      document.addEventListener("click", function (e) {
+        if (window.__phTabsReady) return;
+        var t = e.target;
+        var btn = t && t.closest ? t.closest(".nav-btn[data-tab]") : null;
+        if (btn) { e.preventDefault(); activate(btn.dataset.tab); return; }
+        var jump = t && t.closest ? t.closest("[data-goto]") : null;
+        if (jump) { e.preventDefault(); activate(jump.dataset.goto); }
+      }, true);
+      observer = new MutationObserver(function () {
+        if (wanted && document.getElementById("panel-" + wanted)) activate(wanted);
+      });
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+      window.__phEarlyGo = activate;
+    })();
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -149,15 +187,14 @@
           </div>
           <h1 class="hero-title gradient-text">Филиппины<br>без спешки.</h1>
           <p class="hero-sub mt-5">
-            Линейный маршрут без возвратов: белый песок Бохола, вулкан и байк на Камигине,
-            каньонинг на юге Себу, лагуны Эль-Нидо и рэки Корона. Пять дней приключений для Миши,
-            Эль-Нидо и Корон для Кати и полный день в Маниле перед вылетом.
+            Четыре островные базы вместо шести остановок: белый песок Бохола, каньонинг на юге Себу,
+            лагуны Эль-Нидо и рэки Корона. Камигин убран из базового плана — минус паром
+            и лишний чемодан. Манила остаётся днём, вечером и ночью в гостинице перед вылетом.
           </p>
-          <div class="pill-row mt-5">
+          <div class="pill-row mt-5" id="routePills">
             <span class="badge">Манила · 2 ночи</span>
-            <span class="badge">Бохол · 3</span>
-            <span class="badge">Камигин · 3</span>
-            <span class="badge">Себу-юг · 2</span>
+            <span class="badge">Бохол · 5</span>
+            <span class="badge">Себу-юг · 3</span>
             <span class="badge">Эль-Нидо · 3</span>
             <span class="badge">Корон · 2</span>
           </div>
@@ -181,84 +218,82 @@
           <div class="globe-chip" style="left:12px; bottom:12px;">
             <span class="text-cyan-300">●</span> маршрут · <span class="text-indigo-300">●</span> перелёты
           </div>
-          <div class="globe-chip" style="right:12px; bottom:12px;">
-            6 точек · 6 рейсов · 1 паром
+          <div class="globe-chip" style="right:12px; bottom:12px;" id="globeRouteChip">
+            4 базы · 5 переездов
           </div>
         </div>
       </div>
 
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
         <div class="stat"><b>15</b><span>ночей · 7–22 февраля</span></div>
-        <div class="stat"><b>6</b><span>локаций без возвратов</span></div>
-        <div class="stat"><b>6 + 1</b><span>рейсов и паром</span></div>
-        <div class="stat"><b>150–166k ₽</b><span>цель / факт на человека</span></div>
+        <div class="stat"><b id="statBases">4</b><span>островные базы + Манила</span></div>
+        <div class="stat"><b id="statLegs">5</b><span>переездов, без возвратов</span></div>
+        <div class="stat"><b>150–159k ₽</b><span>цель / факт на человека</span></div>
       </div>
 
       <div class="flex items-end justify-between gap-4 mt-10 mb-3">
         <div>
           <div class="section-kicker">Формула маршрута</div>
-          <h2 class="section-title">Одна линия, без обратных перелётов</h2>
+          <h2 class="section-title">Четыре базы, одна линия</h2>
         </div>
-        <div class="text-[11px] muted hidden md:block max-w-[320px] text-right">Каждый переезд — вперёд по карте. Единственный паром — Бохол → Камигин.</div>
+        <div class="text-[11px] muted hidden md:block max-w-[340px] text-right">Бохол → Себу → Эль-Нидо → Корон. Один паром и три перелёта, все — вперёд по карте.</div>
       </div>
-      <div class="route-strip">
+      <div class="route-strip" id="routeStrip">
         <div class="route-chip"><div class="n" style="color:#fbbf24">01 · Манила</div><b>7 фев</b><span>прилёт 08:05 · отдых</span></div>
         <div class="route-arrow">→</div>
-        <div class="route-chip"><div class="n" style="color:#22d3ee">02 · Бохол</div><b>8–10 фев</b><span>3 ночи · белый песок</span></div>
+        <div class="route-chip"><div class="n" style="color:#22d3ee">02 · Бохол</div><b>8–12 фев</b><span>5 ночей · белый песок</span></div>
         <div class="route-arrow">→</div>
-        <div class="route-chip"><div class="n" style="color:#c084fc">03 · Камигин</div><b>11–13 фев</b><span>3 ночи · вулкан и байк</span></div>
+        <div class="route-chip"><div class="n" style="color:#34d399">03 · Себу-юг</div><b>13–15 фев</b><span>3 ночи · каньонинг</span></div>
         <div class="route-arrow">→</div>
-        <div class="route-chip"><div class="n" style="color:#34d399">04 · Себу-юг</div><b>14–15 фев</b><span>2 ночи · каньонинг</span></div>
+        <div class="route-chip"><div class="n" style="color:#38bdf8">04 · Эль-Нидо</div><b>16–18 фев</b><span>3 ночи · лагуны</span></div>
         <div class="route-arrow">→</div>
-        <div class="route-chip"><div class="n" style="color:#38bdf8">05 · Эль-Нидо</div><b>16–18 фев</b><span>3 ночи · лагуны</span></div>
+        <div class="route-chip"><div class="n" style="color:#818cf8">05 · Корон</div><b>19–20 фев</b><span>2 ночи · рэки</span></div>
         <div class="route-arrow">→</div>
-        <div class="route-chip"><div class="n" style="color:#818cf8">06 · Корон</div><b>19–20 фев</b><span>2 ночи · рэки</span></div>
-        <div class="route-arrow">→</div>
-        <div class="route-chip"><div class="n" style="color:#fbbf24">07 · Манила</div><b>21–22 фев</b><span>полный день · вылет</span></div>
+        <div class="route-chip"><div class="n" style="color:#fbbf24">06 · Манила</div><b>21–22 фев</b><span>день, вечер, ночь · вылет</span></div>
       </div>
 
       <div class="note note-emerald mt-4">
-        <b>Хочется один длинный base?</b> Есть вариант «Бохол-база»: 5 ночей на Панглао, 3 на Себу-юг, 3 в Эль-Нидо, 2 в Короне. Один отель вместо пяти, меньше переездов. Цена — Камигин: вулкан и White Island выпадают. <a href="#compare" data-goto="compare" class="link-underline">Сравнить варианты →</a>
+        <b>Хочется иначе?</b> На вкладке «Острова» есть конструктор: выберите 3–4 базы, можно убрать Корон, добавить Сикихор или вернуть Камигин. Все варианты — с ночью в Маниле перед вылетом и без возвратов назад по карте. <a href="#islands" data-goto="islands" class="link-underline">Собрать свой маршрут →</a>
       </div>
 
       <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-3 mt-8">
         <div class="card hover-glow">
           <div class="icon-box mb-3"><i data-lucide="route"></i></div>
-          <h3>Линейно, без возврата через Себу</h3>
-          <p>В плане Кати последний день убивался на Эль-Нидо → Себу → Манила. Здесь маршрут идёт на север и заканчивается в Маниле.</p>
+          <h3>4 базы, без возврата через Себу</h3>
+          <p>Бохол → Себу-юг → Эль-Нидо → Корон. Один паром и три перелёта, все — вперёд по карте. В плане Кати последний день убивался на Эль-Нидо → Себу → Манила; здесь этого нет.</p>
         </div>
         <div class="card hover-glow">
           <div class="icon-box mb-3"><i data-lucide="bike"></i></div>
-          <h3>Мише — 5 дней приключений</h3>
-          <p>Камигин (3) + юг Себу (2): ring road на байке, вулкан, водопады, каньонинг и, если останутся силы, Осменья. Это отдельный блок, не «пляжи для Кати».</p>
+          <h3>Мише — каньонинг и острова</h3>
+          <p>Три ночи на юге Себу: каньонинг, Осменья, сардины. Плюс Бохол с Шоколадными холмами и скутером по Панглао. Камигин — в конструкторе, если захочется вернуть вулкан.</p>
         </div>
         <div class="card hover-glow">
           <div class="icon-box mb-3"><i data-lucide="waves"></i></div>
           <h3>Кате — Эль-Нидо и Корон</h3>
-          <p>Оба места сохранены. Ночей меньше, чем в её плане: 3 + 2 вместо 5 + 5. Зато остаются Бохол, белый песок и полный день в Маниле.</p>
+          <p>Оба места сохранены. Ночей меньше, чем в её плане: 3 + 2 вместо 5 + 5. Зато остаются Бохол на 5 ночей, белый песок и день в Маниле.</p>
         </div>
         <div class="card hover-glow">
           <div class="icon-box mb-3"><i data-lucide="plane-takeoff"></i></div>
-          <h3>Манила — полный день</h3>
-          <p>21-го возвращение из Корона, 22-го Интрамурос/Бинондо утром, шопинг днём и аэропорт к 18:30. Без спешки на вылет.</p>
+          <h3>Манила — день, вечер и ночь</h3>
+          <p>21-го возвращение из Корона, заселение. 22-го Интрамурос/Бинондо утром, шопинг днём, аэропорт к 18:30. Ночь перед вылетом — в гостинице, без переездов.</p>
         </div>
       </div>
 
       <div class="grid lg:grid-cols-[1.15fr_.85fr] gap-4 mt-8">
         <div class="glass p-5 md:p-6">
           <div class="section-kicker">Что изменено</div>
-          <h2 class="text-2xl font-extrabold tracking-tight mt-1">Компромисс: что меняется</h2>
+          <h2 class="text-2xl font-extrabold tracking-tight mt-1">4 базы вместо 6 остановок</h2>
           <div class="table-wrap mt-4">
             <table class="data compare-table">
-              <thead><tr><th>Блок</th><th>У Кати</th><th>Здесь</th><th>Зачем</th></tr></thead>
+              <thead><tr><th>Блок</th><th>Было 6 остановок</th><th>Сейчас 4 базы</th><th>Зачем</th></tr></thead>
               <tbody>
-                <tr><td><b>Бохол</b></td><td>4 ночи</td><td>3 ночи</td><td>Хватает на Шоколадные холмы, тарсиеров и Баликасаг.</td></tr>
-                <tr><td><b>Камигин</b></td><td>—</td><td>3 ночи</td><td>Вулкан, байк, White Island. Блок Миши.</td></tr>
-                <tr><td><b>Себу-юг</b></td><td>—</td><td>2 ночи</td><td>Каньонинг — главное; Осменья — опция на закат. Блок Миши.</td></tr>
-                <tr><td><b>Корон</b></td><td>5 ночей</td><td>2 ночи</td><td>На Кайянган и Twin Lagoon хватает; 5 ночей — перебор для 15-дневной поездки.</td></tr>
-                <tr><td><b>Эль-Нидо</b></td><td>5 ночей</td><td>3 ночи</td><td>Туры A/C + тихий день на Дули/Накпан. Не живём в городе.</td></tr>
-                <tr><td><b>Манила</b></td><td>1 ночь</td><td>2 ночи</td><td>Полный день 22-го перед TK85 в 21:35.</td></tr>
-                <tr><td><b>Логистика</b></td><td>Возврат через Себу</td><td>Линейно</td><td>Минус один длинный транзит и риск опоздать на международный рейс.</td></tr>
+                <tr><td><b>Бохол</b></td><td>3 ночи</td><td>5 ночей</td><td>Один отель, пляж и day trips: Шоколадные холмы, тарсиеры, Баликасаг, Анда.</td></tr>
+                <tr><td><b>Камигин</b></td><td>3 ночи</td><td>— <span class="muted">(в конструкторе)</span></td><td>Минус паром 4,5 ч и один отель. Вулкан и White Island можно вернуть пресетом «Активный».</td></tr>
+                <tr><td><b>Себу-юг</b></td><td>2 ночи</td><td>3 ночи</td><td>Каньонинг + второй день на Осменью, сардины или пляж. Без галопа.</td></tr>
+                <tr><td><b>Корон</b></td><td>2 ночи</td><td>2 ночи</td><td>На Кайянган и Twin Lagoon хватает; 5 ночей — перебор для 15-дневной поездки.</td></tr>
+                <tr><td><b>Эль-Нидо</b></td><td>3 ночи</td><td>3 ночи</td><td>Tour A + тихий день на Дули/Накпан. Не живём в городе.</td></tr>
+                <tr><td><b>Манила</b></td><td>2 ночи (1+1)</td><td>2 ночи (1+1)</td><td>Прилёт, затем день, вечер и ночь перед TK85 в 21:35.</td></tr>
+                <tr><td><b>Логистика</b></td><td>6 отелей, 6 переездов</td><td>4 базы, 5 переездов</td><td>Минус один длинный транзит и риск опоздать на международный рейс.</td></tr>
               </tbody>
             </table>
           </div>
@@ -270,11 +305,11 @@
           <div class="grid gap-3 mt-4">
             <div class="card !p-4">
               <div class="flex items-center gap-2 mb-2"><span class="badge badge-violet">Миша</span><span class="text-[10px] muted">adventure-блок</span></div>
-              <p>Байк на Камигине, Хибок-Хибок (если силы), каньонинг с прыжками до 4 м, Осменья, винтовые ATR над островами, рэки Корона. Cessna Caravan — только частный чартер, вне бюджета. Всё, чего нет в Европе и Таиланде.</p>
+              <p>Каньонинг с прыжками до 4 м, Осменья, сардины, байк по Панглао, винтовые ATR над островами, рэки Корона. Камигин и Хибок-Хибок — в конструкторе, если захочется вернуть вулкан. Cessna Caravan — только частный чартер, вне бюджета.</p>
             </div>
             <div class="card !p-4">
               <div class="flex items-center gap-2 mb-2"><span class="badge badge-cyan">Катя</span><span class="text-[10px] muted">beach + комфорт</span></div>
-              <p>Белый песок Бохола, Баликасаг, White Island, лагуны Эль-Нидо и Корона, шопинг в Маниле. Темп медленнее: один переезд — один день без активностей.</p>
+              <p>Белый песок Бохола, Баликасаг, White Island и Палитон — если добавить Сикихор, лагуны Эль-Нидо и Корона, шопинг в Маниле. Темп медленнее: пляжный день — такой же выбор, как тур, и один переезд — один день без активностей.</p>
             </div>
             <div class="card !p-4">
               <div class="flex items-center gap-2 mb-2"><span class="badge badge-emerald">Вместе</span><span class="text-[10px] muted">правила</span></div>
@@ -285,7 +320,7 @@
       </div>
 
       <div class="note note-rose mt-6">
-        <b>Статус черновика.</b> Перелёты и цены проверены 7 декабря 2026: Себу–Эль-Нидо 12 666 PHP, Эль-Нидо–Корон 8 537, Корон–Манила через Себу 10 889. Паром Ягна–Камигин на 11 февраля подтверждён на 12Go: 14:30 → 19:00. Осталось: категория A, тест виртуальной карты, отели. Air Juan и Mid-Sea в план не заложены — регулярных рейсов на наших направлениях нет.
+        <b>Статус черновика.</b> Перелёты и цены проверены 7 декабря 2026: Манила–Бохол 6 461 PHP, Себу–Эль-Нидо 12 666, Эль-Нидо–Корон 8 537, Корон–Манила через Себу 10 889. Паром Бохол–Себу (OceanJet) нужно подтвердить на нужную дату. Осталось: категория A, тест виртуальной карты, отели. Air Juan и Mid-Sea в план не заложены — регулярных рейсов на наших направлениях нет.
       </div>
 
       <div class="grid md:grid-cols-3 gap-3 mt-6">
@@ -313,12 +348,12 @@
         <div>
           <div class="section-kicker">Карта</div>
           <h2 class="section-title">Маршрут и переезды</h2>
-          <p class="muted text-sm mt-2 max-w-[70ch]">Крупные точки — остановки, мелкие — достопримечательности, линии — перелёты и паром. Включите план Кати поверх компромисса — красная линия покажет возврат назад.</p>
+          <p class="muted text-sm mt-2 max-w-[70ch]">Крупные точки — остановки, мелкие — достопримечательности, линии — перелёты и паром. Включите план Кати поверх выбранного маршрута — красная линия покажет возврат назад.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <select id="routeSelect" class="bg-white/5 border border-white/10 rounded-full px-3 py-2 text-[12px] font-semibold text-zinc-200 outline-none">
-            <option value="compromise">Компромисс · рекомендуется</option>
-            <option value="base">Бохол-база · 5 ночей на одном острове</option>
+            <option value="base">4 базы · рекомендуется</option>
+            <option value="compromise">6 остановок · старый план</option>
             <option value="katya">План Кати</option>
             <option value="misha">Активный</option>
           </select>
@@ -364,12 +399,12 @@
 
       <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-3 mt-6">
         <div class="card">
-          <div class="flex items-center gap-2"><span class="badge badge-cyan">Компромисс</span><span class="text-[10px] muted">рекомендуется</span></div>
-          <p class="mt-2">Линия на север: Бохол → Камигин → Себу → Эль-Нидо → Корон → Манила. Ни одного обратного перелёта.</p>
+          <div class="flex items-center gap-2"><span class="badge badge-cyan">4 базы</span><span class="text-[10px] muted">рекомендуется</span></div>
+          <p class="mt-2">Бохол 5 → Себу-юг 3 → Эль-Нидо 3 → Корон 2 → Манила. Четыре островные базы, один паром, ни одного обратного перелёта.</p>
         </div>
         <div class="card">
-          <div class="flex items-center gap-2"><span class="badge badge-emerald">Бохол-база</span><span class="text-[10px] muted">один длинный base</span></div>
-          <p class="mt-2">5 ночей на Панглао, 3 на Себу-юг, 3 в Эль-Нидо, 2 в Короне. Минус Камигин — плюс один отель и меньше переездов.</p>
+          <div class="flex items-center gap-2"><span class="badge badge-emerald">6 остановок</span><span class="text-[10px] muted">старый черновик</span></div>
+          <p class="mt-2">Бохол 3, Камигин 3, Себу-юг 2, Эль-Нидо 3, Корон 2. Больше островов, но шесть отелей и длинный паром.</p>
         </div>
         <div class="card">
           <div class="flex items-center gap-2"><span class="badge badge-rose">План Кати</span><span class="text-[10px] muted">для сравнения</span></div>
@@ -391,8 +426,14 @@
       <div class="section-kicker">Острова</div>
       <h2 class="section-title">Что делаем на каждом острове</h2>
       <p class="muted text-sm mt-2 max-w-[80ch]">Коэффициенты: <b>P</b> — попсовость (1 — тихо, 5 — толпа), <b>₱</b> — дорого (1 — дёшево, 5 — дорого), <b>★</b> — уникальность (1 — видели раньше, 5 — только здесь). Зелёные карточки — off the beaten path, янтарные — атмосферные/заброшенные места с правилами безопасности. Фото — Wikimedia Commons, ссылка «Wikipedia» ведёт на страницу места.</p>
+      <div class="note note-cyan mt-4 text-[12px]">
+        <b>Пляжный день — тоже полноценный выбор.</b> Это не «ничего не делать», а спокойный день рядом с базой: пляж, кафе, вечерняя прогулка. У каждого острова с настоящим пляжем есть такая карточка с реальным фото именно этого пляжа. Добавляйте её в план так же, как тур.
+      </div>
+      <div class="glass p-4 mt-5" id="routeBuilder"></div>
       <div class="island-tabs mt-5" id="islandTabs"></div>
-      <div id="islandPanels" class="mt-4"></div>
+      <div id="islandPanels" class="mt-4">
+        <div class="empty-plan"><b>Загружаем острова…</b><p>Если это сообщение не исчезло, обновите страницу.</p></div>
+      </div>
       <div class="note mt-6">
         <b>Правило для «заброшек».</b> Только днём, только с разрешения или гидом, без ценностей, не заходить в пустые здания и не лезть на unstable конструкции. Если место выглядит как частная территория или там есть люди, которые не рады гостям, — уходите. В Маниле и южном Себу мы намеренно не рекомендуем urban exploration.
       </div>
@@ -408,8 +449,9 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <select id="myPlanRoute" class="bg-white/5 border border-white/10 rounded-full px-3 py-2 text-[12px] font-semibold text-zinc-200 outline-none">
-            <option value="compromise">Считать по компромиссу</option>
-            <option value="base">Считать по «Бохол-базе»</option>
+            <option value="base">Считать по 4 базам · рекомендуется</option>
+            <option value="compromise">Считать по 6 остановкам</option>
+            <option value="custom">Считать по моему маршруту</option>
           </select>
           <button class="btn-ghost !py-2 !px-3" id="clearSelection"><i data-lucide="rotate-ccw" class="w-4 h-4"></i> Очистить</button>
         </div>
@@ -435,7 +477,7 @@
       </div>
 
       <div class="note mt-4">
-        <b>Это не бронь.</b> Стоимость — вход/тур на человека, без еды, трансфера и снаряжения. Попсовость и уникальность — средние по выбранным местам. Переключатель сверху меняет календарь: компромисс или «Бохол-база» с 5 ночами на Панглао. Если пункт не влезает — добавьте ночь или уберите его.
+        <b>Это не бронь.</b> Стоимость — вход/тур на человека, без еды, трансфера и снаряжения. Попсовость и уникальность — средние по выбранным местам. Переключатель сверху меняет календарь: рекомендуемые 4 базы, старый вариант на 6 остановок или ваш маршрут из конструктора. Если пункт не влезает — добавьте ночь или уберите его.
       </div>
     </section>
 
@@ -457,7 +499,7 @@
       <div class="timeline mt-5" id="timeline"></div>
       <div class="grid md:grid-cols-2 gap-3 mt-6">
         <div class="note note-cyan">
-          <b>Ключевые буферы.</b> 8 фев — вылет в Бохол после 12:00, чтобы не бежать после TK264. 11 фев — паром в 14:30, утро свободно. 16 фев — Себу–Эль-Нидо, не бронировать тур на вечер. 21 фев — утренний Корон–Манила, вечер свободен. 22 фев — аэропорт к 18:30.
+          <b>Ключевые буферы.</b> 8 фев — вылет в Бохол после 12:00, чтобы не бежать после TK264. 13 фев — паром Бохол–Себу и трансфер в Moalboal, день без туров. 16 фев — Себу–Эль-Нидо, не бронировать тур на вечер. 19 фев — Эль-Нидо–Корон. 21 фев — утренний Корон–Манила через Себу, вечер свободен. 22 фев — аэропорт к 18:30.
         </div>
         <div class="note">
           <b>Что не ставим в календарь.</b> Два тура в один день, каньонинг в день перелёта, Хибок-Хибок после бессонной ночи, ночные переезды и «посмотрим на месте» для международного вылета.
@@ -494,9 +536,9 @@
           <ol class="mt-4 space-y-3 text-[13px] text-zinc-300">
             <li class="flex gap-3"><span class="num-badge">1</span><div><b>Себу → Эль-Нидо (16 фев).</b> Cebgo 16:35 → 18:20, 12 666 PHP — самый дорогой сегмент. Бронировать сразу; если цены/мест нет — сдвигаем Эль-Нидо на день и корректируем Корон.</div></li>
             <li class="flex gap-3"><span class="num-badge">2</span><div><b>Эль-Нидо → Корон (19 фев).</b> Cebgo 12:05 → 12:45, 8 537 PHP. Альтернатива — скоростной катер 3,5–4 ч, ~2,5–3,5k PHP; зависит от погоды.</div></li>
-            <li class="flex gap-3"><span class="num-badge">3</span><div><b>Камигин → Себу (14 фев).</b> Cebgo 12:55 → 13:45, единственный рейс дня (4 178 PHP). После прилёта — трансфер в Moalboal/Badian.</div></li>
+            <li class="flex gap-3"><span class="num-badge">3</span><div><b>Бохол → Себу (13 фев), паром.</b> OceanJet Tagbilaran → Cebu, около 2 часов; после — трансфер в Moalboal/Badian 3–4 часа. Брать утренний рейс, чтобы не приехать ночью.</div></li>
             <li class="flex gap-3"><span class="num-badge">4</span><div><b>Манила → Бохол (8 фев) и Корон → Манила (21 фев).</b> Манила–Бохол: Cebu Pacific 14:05 → 15:40 (6 461 PHP). Корон–Манила: прямых нет, PAL Express 08:10 → 13:50 через Себу (10 889 PHP).</div></li>
-            <li class="flex gap-3"><span class="num-badge">5</span><div><b>Паром Ягна → Камигин (11 фев).</b> Super Shuttle 14:30 → 19:00, 12Go показывает места; купить заранее. При шторме — через Себу или ночь на Бохоле.</div></li>
+            <li class="flex gap-3"><span class="num-badge">5</span><div><b>Базы и отели.</b> Бохол 5 ночей, Себу-юг 3, Эль-Нидо 3, Корон 2, Манила 1+1. Брать с бесплатной отменой: если рейс сдвинется, маршрут можно поправить без потерь.</div></li>
           </ol>
         </div>
 
@@ -523,8 +565,8 @@
           <div class="flex items-center gap-2"><div class="icon-box"><i data-lucide="bike"></i></div><span class="badge badge-amber">Байк</span></div>
           <h3 class="mt-3">Решение по правам</h3>
           <div class="mt-3 space-y-2 text-[12.5px] text-zinc-300">
-            <p><b class="text-emerald-300">Есть A + IDP:</b> скутер 125–160 см³ на Камигине и в Эль-Нидо. Шлем, регистрация, трезвый, не ночью.</p>
-            <p><b class="text-amber-300">Нет A:</b> машина категории B + IDP с водителем или прокатом. На Камигине — водитель на день, не «поймать полицию».</p>
+            <p><b class="text-emerald-300">Есть A + IDP:</b> скутер 125–160 см³ на Бохоле, юге Себу и в Эль-Нидо. Шлем, регистрация, трезвый, не ночью.</p>
+            <p><b class="text-amber-300">Нет A:</b> машина категории B + IDP с водителем или прокатом. На Бохоле и Камигине — водитель на день, не «поймать полицию».</p>
             <p><b class="text-rose-300">E-bike:</b> только короткие поездки по barangay roads. Не для ring road и не как замена байку. Правила LTO всё ещё меняются.</p>
             <p><b class="text-zinc-400">Без прав:</b> не садиться за руль. Полицейские посты на Камигине и Сикихоре реальны, штраф/конфискация/страховка не покроют.</p>
           </div>
@@ -559,8 +601,8 @@
         <div class="acc-body">
           <ul>
             <li><b>Манила → Бохол:</b> следующий рейс Cebu Pacific/PAL; при полной отмене — ночь в Маниле и утренний рейс. Паром Манила–Тагбиларан (2GO) идёт около суток, это не план Б на день.</li>
-            <li><b>Ягна → Камигин:</b> паром через Себу (Jagna→Cebu→Camiguin) или ночь на Бохоле и утренний паром. Не пытаться «догнать» ночью.</li>
-            <li><b>Камигин → Себу:</b> Cebgo 1 рейс в день, время меняется (14 фев — 12:55). При отмене — ночь на Камигине и утренний рейс; Себу-юг сдвигается на полдня.</li>
+            <li><b>Бохол → Себу:</b> паром OceanJet / альтернативный оператор; при отмене — ночь на Бохоле и утренний паром. Не пытаться «догнать» ночью и не ставить паром в день вылета.</li>
+            <li><b>Себу-юг → аэропорт Себу:</b> закладывать 3–4 часа на трафик из Moalboal. Если паром опоздал — сдвигать перелёт, а не нестись.</li>
             <li><b>Себу → Эль-Нидо:</b> если Cebgo отменил — Cebu→Puerto Princesa + ван 5–6 ч, или Cebu→Coron + катер. Это ломает день; лучше заранее иметь запасной день.</li>
             <li><b>Эль-Нидо → Корон:</b> быстрый катер (3,5–4 ч) при нормальной погоде; при шторме — отмена, ночь в Эль-Нидо, следующий рейс.</li>
             <li><b>Корон → Манила:</b> прямых нет, только через Себу (PAL/Cebgo). При отмене — ночь в Себу/Маниле и следующий рейс; поэтому возвращаемся 21-го, не 22-го.</li>
@@ -573,7 +615,7 @@
     <section class="tab-panel" id="panel-budget">
       <div class="section-kicker">Бюджет</div>
       <h2 class="section-title">Сколько это стоит</h2>
-      <p class="muted text-sm mt-2 max-w-[80ch]">На человека, без международных билетов (они уже куплены). Цель — 150k ₽, живой расчёт на 7 декабря — около 165k ₽; коридор — 70–200k. Курс: 1 PHP ≈ 1,55 ₽.</p>
+      <p class="muted text-sm mt-2 max-w-[80ch]">На человека, без международных билетов (они уже куплены). Цель — 150k ₽, живой расчёт на 7 декабря — около 159k ₽; коридор — 70–200k. Курс: 1 PHP ≈ 1,55 ₽.</p>
 
       <div class="grid md:grid-cols-3 gap-3 mt-5" id="budgetScenarios"></div>
 
@@ -597,8 +639,8 @@
               <input id="calc-activities" class="range" type="range" min="5000" max="30000" step="500" value="13000">
             </div>
             <div>
-              <div class="slider-row"><label for="calc-flights">Внутренние перелёты</label><output data-out="flights">42 700</output></div>
-              <input id="calc-flights" class="range" type="range" min="15000" max="45000" step="100" value="42700">
+              <div class="slider-row"><label for="calc-flights">Внутренние перелёты</label><output data-out="flights">38 600</output></div>
+              <input id="calc-flights" class="range" type="range" min="15000" max="45000" step="100" value="38600">
             </div>
             <div>
               <div class="slider-row"><label for="calc-ferries">Паромы и трансферы</label><output data-out="ferries">4 000</output></div>
@@ -631,7 +673,7 @@
           <div class="hairline my-4"></div>
           <div class="grid gap-2 text-[12px] text-zinc-300" id="calcBreakdown"></div>
           <div class="mt-4" style="height:250px"><canvas id="budgetChart"></canvas></div>
-          <div class="note note-cyan mt-3 text-[11px]">Живые цены дают ~165,8k ₽: перелёты 42 700 PHP, жильё 2 500 PHP/ночь, багаж/запас 3 000. К 150k: катер Эль-Нидо–Корон (−8,5k ₽) + гестхаусы (−8–17k ₽). Каньонинг и Себу–Эль-Нидо не трогаем.</div>
+          <div class="note note-cyan mt-3 text-[11px]">Живые цены дают ~159k ₽: перелёты 38 600 PHP (без Камигина), жильё 2 500 PHP/ночь, багаж/запас 3 000. К 150k: катер Эль-Нидо–Корон (−8,5k ₽) + гестхаусы (−8–17k ₽). Каньонинг и Себу–Эль-Нидо не трогаем.</div>
         </div>
       </div>
 
@@ -666,7 +708,7 @@
           <ul>
             <li><b>Входит:</b> 15 ночей жилья, еда и напитки, внутренние перелёты, паром, туры A/C, каньонинг, байк/водитель, трансферы, связь, буфер.</li>
             <li><b>Не входит:</b> международные билеты SPb–Манила–SPb (куплены), страховка (3–6k ₽), виза (не нужна), сувениры, личный алкоголь/сигареты сверх нормы, шопинг.</li>
-            <li><b>Курс:</b> 1 PHP ≈ 1,55 ₽ — ориентир декабря 2026. При курсе 1,7 ₽ расчёт 165k превращается в ~181k; пересчитайте перед покупкой.</li>
+            <li><b>Курс:</b> 1 PHP ≈ 1,55 ₽ — ориентир декабря 2026. При курсе 1,7 ₽ расчёт 159k превращается в ~175k; пересчитайте перед покупкой.</li>
           </ul>
         </div>
       </details>
@@ -676,7 +718,7 @@
     <section class="tab-panel" id="panel-compare">
       <div class="section-kicker">Сравнение</div>
       <h2 class="section-title">Четыре варианта — без «кто прав»</h2>
-      <p class="muted text-sm mt-2 max-w-[80ch]">План Кати — максимум Палавана. Бохол-база — один длинный отель и меньше переездов. Компромисс — баланс. Активный — больше гор и байка. Это не соревнование: у каждого варианта есть свой плюс, выбираем не «кто прав», а что важнее в эти 15 ночей.</p>
+      <p class="muted text-sm mt-2 max-w-[80ch]">План Кати — максимум Палавана. 4 базы — рекомендуемый вариант: Бохол 5, Себу-юг 3, Эль-Нидо 3, Корон 2. 6 остановок — старый черновик с Камигином. Активный — больше гор и байка. Это не соревнование: у каждого варианта есть свой плюс, выбираем не «кто прав», а что важнее в эти 15 ночей.</p>
 
       <div class="note note-rose mt-4">
         <b>Что стоит поправить в плане Кати.</b> Последний день: Эль-Нидо → Себу → Манила — это два рейса в день вылета TK85 и движение назад по карте. На карте красная линия показывает возврат. Это не про «неправильные дни» — это про лишний транзит и риск опоздать. Достаточно развернуть маршрут линейно или добавить ночь в Маниле.
@@ -695,27 +737,27 @@
         </div>
         <div class="glass p-5">
           <div class="section-kicker">Решение</div>
-          <h3 class="text-xl font-extrabold tracking-tight mt-1">Что получаем в компромиссе</h3>
+          <h3 class="text-xl font-extrabold tracking-tight mt-1">Что получаем в 4 базах</h3>
           <div class="space-y-3 mt-4 text-[13px] text-zinc-300">
-            <p><b class="text-cyan-300">Логистика 4/5.</b> Линейный маршрут, один паром, все перелёты — вперёд. Нет Эль-Нидо → Себу → Манила в последний день.</p>
-            <p><b class="text-cyan-300">Катя получает главное.</b> Эль-Нидо и Корон остаются, Бохол с белым песком и Баликасагом тоже. Плюс полный день в Маниле на шопинг.</p>
-            <p><b class="text-cyan-300">Миша получает 5 дней.</b> Камигин и юг Себу — это байк, вулкан, каньонинг и горы. Не «ещё один пляж».</p>
-            <p><b class="text-amber-300">Цена компромисса.</b> По 2–3 ночи в Палаване вместо 5. Если хочется больше Эль-Нидо — убираем одну ночь Бохола или Корона, но не Манилу.</p>
+            <p><b class="text-cyan-300">Логистика 5/5.</b> Линейный маршрут, один паром, все перелёты — вперёд. Нет Эль-Нидо → Себу → Манила в последний день и нет парома на Камигин.</p>
+            <p><b class="text-cyan-300">Катя получает главное.</b> Эль-Нидо и Корон остаются, Бохол с белым песком и Баликасагом — на 5 ночей. Плюс день, вечер и ночь в Маниле перед вылетом.</p>
+            <p><b class="text-cyan-300">Миша получает каньонинг.</b> Юг Себу на 3 ночи: каньонинг, Осменья, сардины. Плюс Бохол с холмами и скутером. Камигин — в конструкторе, если захочется вернуть вулкан.</p>
+            <p><b class="text-amber-300">Цена 4 баз.</b> По 2–3 ночи в Палаване вместо 5 и без Камигина. Если хочется больше Эль-Нидо — уберите ночь Бохола или Корона, но не Манилу.</p>
           </div>
-          <div class="note note-cyan mt-4 text-[11px]">Рекомендация: компромисс или «Бохол-база». Если хочется сохранить больше Палавана — оставить план Кати, но убрать возврат в последний день: El Nido → Cebu утром + Cebu → Manila вечером с буфером 3 часа, или El Nido → Clark, если продаётся.</div>
+          <div class="note note-cyan mt-4 text-[11px]">Рекомендация: 4 базы. Если хочется ещё меньше переездов — пресет «3 базы · спокойно» (Бохол 5, Себу 4, Эль-Нидо 4). Если хочется вулкан — «4 базы · активный» с Камигином. Всё меняется в конструкторе на вкладке «Острова».</div>
         </div>
       </div>
 
       <div class="table-wrap mt-6">
         <table class="data compare-table">
-          <thead><tr><th>Критерий</th><th>План Кати</th><th>Бохол-база</th><th>Компромисс</th><th>Активный</th></tr></thead>
+          <thead><tr><th>Критерий</th><th>План Кати</th><th>4 базы</th><th>6 остановок</th><th>Активный</th></tr></thead>
           <tbody>
-            <tr><td><b>Пляжи и лагуны</b></td><td>5 · максимум Палавана</td><td>5 · 5 ночей Бохола + Палаван</td><td>4 · Бохол + Эль-Нидо + Корон</td><td>3 · меньше Палавана</td></tr>
-            <tr><td><b>Приключения</b></td><td>2 · туры и снорклинг</td><td>3 · каньонинг, Осменья, байк</td><td>4 · каньонинг, байк, вулкан</td><td>5 · максимум гор и байка</td></tr>
-            <tr><td><b>Горы</b></td><td>1 · почти нет</td><td>4 · Осменья + холмы Бохола</td><td>4 · Хибок-Хибок, Осменья</td><td>5 · Камигин + Себу</td></tr>
-            <tr><td><b>Тишина</b></td><td>2 · много туристов</td><td>4 · один base, меньше переездов</td><td>3 · есть offbeat-дни</td><td>4 · меньше людей</td></tr>
-            <tr><td><b>Логистика</b></td><td>2 · возврат через Себу</td><td>5 · линейно, без Камигина</td><td>4 · линейно</td><td>3 · больше переездов</td></tr>
-            <tr><td><b>Бюджет</b></td><td>3 · 5 ночей Корон дорого</td><td>4 · ~155–165k</td><td>3 · ~165k</td><td>3 · ~145–165k</td></tr>
+            <tr><td><b>Пляжи и лагуны</b></td><td>5 · максимум Палавана</td><td>5 · 5 ночей Бохола + Палаван</td><td>4 · Бохол + Камигин + Палаван</td><td>3 · меньше Палавана</td></tr>
+            <tr><td><b>Приключения</b></td><td>2 · туры и снорклинг</td><td>4 · каньонинг, Осменья, байк</td><td>5 · каньонинг, вулкан, байк</td><td>5 · максимум гор и байка</td></tr>
+            <tr><td><b>Горы</b></td><td>1 · почти нет</td><td>4 · Осменья + холмы Бохола</td><td>5 · Хибок-Хибок, Осменья</td><td>5 · Камигин + Себу</td></tr>
+            <tr><td><b>Тишина</b></td><td>2 · много туристов</td><td>4 · 4 базы, меньше переездов</td><td>3 · больше переездов</td><td>4 · меньше людей</td></tr>
+            <tr><td><b>Логистика</b></td><td>2 · возврат через Себу</td><td>5 · линейно, без Камигина</td><td>4 · линейно, но 6 отелей</td><td>3 · больше переездов</td></tr>
+            <tr><td><b>Бюджет</b></td><td>3 · 5 ночей Корон дорого</td><td>4 · ~159k</td><td>3 · ~165k</td><td>3 · ~145–165k</td></tr>
             <tr><td><b>Риск опоздать на TK85</b></td><td>Высокий: два рейса в день вылета</td><td>Низкий: ночь в Маниле</td><td>Низкий: ночь в Маниле</td><td>Низкий: ночь в Маниле</td></tr>
           </tbody>
         </table>
@@ -723,13 +765,13 @@
 
       <div class="grid md:grid-cols-3 gap-3 mt-6">
         <div class="note">
-          <b>Если хочется больше Палавана.</b> В Эль-Нидо 3 ночи — это два полных дня: Tour A и Duli/Nacpan. В Короне 2 ночи — Кайянган + Twin Lagoon. Пять ночей в каждом — это 10 из 15 дней в двух местах; тогда не остаётся Бохола и Себу. Компромисс сохраняет оба места, но добавляет разнообразие.
+          <b>Если хочется больше Палавана.</b> В Эль-Нидо 3 ночи — это Tour A и пляжный день на Nacpan/Duli. В Короне 2 ночи — Кайянган + Twin Lagoon. Пять ночей в каждом — это 10 из 15 дней в двух местах; тогда не остаётся Бохола и Себу. 4 базы сохраняют оба места, но добавляют разнообразие.
         </div>
         <div class="note note-emerald">
-          <b>Если хочется один длинный base.</b> «Бохол-база» — 5 ночей на Панглао, 3 на Себу-юг, 3 в Эль-Нидо, 2 в Короне. Один отель, один чемодан, день-поездки. Минус — Камигин: вулкан, White Island и горячие источники выпадают.
+          <b>Если хочется ещё меньше переездов.</b> Пресет «3 базы · спокойно»: Бохол 5, Себу-юг 4, Эль-Нидо 4. Корон выпадает, зато всего три островные базы и длинные дни без чемодана.
         </div>
         <div class="note note-cyan">
-          <b>Если хочется больше гор и байка.</b> «Активный» — Камигин 4, Себу 2, Бохол 2, Эль-Нидо 2, Корон 2. Больше вулкана и каньонинга, меньше пляжных дней. Не «лучше», просто другой акцент.
+          <b>Если хочется больше гор и байка.</b> Пресет «4 базы · активный»: Бохол 4, Камигин 3, Себу-юг 3, Эль-Нидо 3. Больше вулкана и каньонинга, меньше Палавана. Не «лучше», просто другой акцент.
         </div>
       </div>
       <div class="note note-cyan mt-3 text-[11px]">
@@ -767,7 +809,7 @@
           <div class="flex items-center gap-2"><i data-lucide="smartphone" class="w-4 h-4 text-emerald-300"></i><h3>Связь и карты</h3></div>
           <ul class="text-[12px] text-zinc-300 mt-2 space-y-1.5 list-disc pl-4">
             <li>eSIM или местная SIM (Globe/Smart) — на 15 дней.</li>
-            <li>Офлайн-карты Бохола, Камигина, Себу, Палавана.</li>
+            <li>Офлайн-карты Бохола, Себу, Сикихора и Палавана.</li>
             <li>Grab, 12Go, Biyaheroes, Klook, Agoda.</li>
             <li>Скачать билеты и брони в офлайн.</li>
           </ul>
@@ -802,7 +844,7 @@
       <div>
         <div class="flex items-center gap-3">
           <span class="brand-mark">PH</span>
-          <div><b class="text-sm">Филиппины 2027 · черновик 1.2</b><div class="text-[10px] muted">Миша и Катя · 7–22 февраля 2027 · 15 ночей</div></div>
+          <div><b class="text-sm">Филиппины 2027 · черновик 1.3 · 3–4 базы</b><div class="text-[10px] muted">Миша и Катя · 7–22 февраля 2027 · 15 ночей</div></div>
         </div>
         <p class="text-[11px] muted mt-3 max-w-[70ch]">План не является бронированием. Расписания, цены и правила проверять на официальных сайтах перевозчиков и LTO. Ссылки — в памятках и в разделе «Логистика».</p>
         <div class="flex flex-wrap gap-2 mt-3">
@@ -820,13 +862,13 @@
     </div>
   </footer>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-  <script src="https://unpkg.com/globe.gl@2.34.4/dist/globe.gl.min.js"></script>
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-  <script src="assets/data.js"></script>
-  <script src="assets/poi.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js" defer></script>
+  <script src="https://unpkg.com/globe.gl@2.34.4/dist/globe.gl.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/data.js" defer></script>
+  <script src="assets/poi.js" defer></script>
+  <script src="assets/app.js" defer></script>
 </body>
 </html>

@@ -6,7 +6,7 @@ window.TRIP = {
     countdown: "2027-02-07T08:05:00+08:00",
     phpToRub: 1.55,
     checked: "7 декабря 2026",
-    version: "draft 1.2"
+    version: "draft 1.3 · 3–4 базы"
   },
 
   stops: [
@@ -31,14 +31,23 @@ window.TRIP = {
     {
       id: "bohol",
       name: "Бохол / Панглао",
+      coords: [9.5583, 123.775],
+      mapType: "beach",
+      color: "#22d3ee",
       kicker: "Белый песок + Шоколадные холмы",
-      days: "8–10 февраля · 3 ночи",
+      days: "8–12 февраля · 5 ночей",
       pop: 3, cost: 2, uniq: 4,
-      summary: "База на Панглао: два полных дня — один на Шоколадные холмы и тарсиеров, второй на Баликасаг и Virgin Island. Алона — удобно, но шумно; жить лучше в Думалуане/Болоде.",
-      why: "Катя получает белый песок и черепах, Миша — Шоколадные холмы и тарсиеров. Если хочется совсем тихо — Анда, но это +2 часа дороги и отдельная ночь.",
+      summary: "База на Панглао на 5 ночей: четыре полных дня — Шоколадные холмы и тарсиеры, Баликасаг и Virgin Island, Анда/Кинале, пляжный день без переездов. Алона — удобно, но шумно; жить лучше в Думалуане/Болоде.",
+      why: "Катя получает белый песок и черепах, Миша — Шоколадные холмы и тарсиеров. Анда — длинный day trip (около 2 часов в одну сторону), лучше с водителем, но это самый тихий Бохол.",
       base: "Панглао: Думалуан, Болод, Либаонг — тише Алоны. Алона — бары, дайвинг-шопы, толпа. Анда — для белого песка без людей.",
       eat: "Seafood в Панглао, lechon и кафе в Тагбиларане. Катя: San Miguel / Red Horse, вино — в курортных ресторанах. Миша: mango shake, кофе.",
       bike: "Скутер по Панглао — легко; в countryside — трафик и полицейские посты. На день Шоколадных холмов лучше машина с водителем, на пляжный день — скутер.",
+      beachDay: {
+        name: "Пляжный день",
+        beach: "Dumaluan Beach",
+        desc: "Никаких туров и переездов: утро на белом песке Думалуана, обед в кафе, вечером — закат и прогулка. Если захочется людей — Алона в 15 минутах.",
+        pop: 2, cost: 1, uniq: 3, type: "beachday"
+      },
       highlights: [
         { name: "Chocolate Hills", desc: "Смотровая в Carmelo. Приезжать к 6:30–7:00, пока нет автобусов. Не покупать «Chocolate Hills» у дороги — это не та смотровая.", pop: 5, cost: 2, uniq: 5, type: "must" },
         { name: "Balicasag Island", desc: "Лодка с Панглао, ранний выезд. Черепахи, риф, снорклинг. Не кормить рыбу, не стоять на кораллах.", pop: 4, cost: 3, uniq: 4, type: "must" },
@@ -61,6 +70,9 @@ window.TRIP = {
     {
       id: "camiguin",
       name: "Камигин",
+      coords: [9.25, 124.7167],
+      mapType: "volcano",
+      color: "#c084fc",
       kicker: "Вулкан, байк и White Island",
       days: "11–13 февраля · 3 ночи",
       pop: 2, cost: 2, uniq: 5,
@@ -69,6 +81,12 @@ window.TRIP = {
       base: "Mambajao (север) — удобно, кафе, аэропорт. Catarman (запад) — закаты, Sunken Cemetery, руины. Benoni/Mahinog (восток) — паром и Мантиге.",
       eat: "Seafood, kinilaw, лансонес, pastel. Кафе в Mambajao. Катя: San Miguel, Tanduay; вино редкое. Миша: кофе, кокосы.",
       bike: "Лучший остров для скутера: 64 км ring road, мало трафика, горы/побережье. Но полицейские посты реальные: права A + IDP, регистрация, шлем. Если A нет — машина B + IDP или водитель. E-bike: только короткие поездки по barangay roads, не для ring road.",
+      beachDay: {
+        name: "Пляжный день",
+        beach: "White Island / Mantigue",
+        desc: "Утром лодка на White Island или Мантиге, после обеда — обед и горячий источник. Без трекинга, без спешки, вечером — закат у Sunken Cemetery.",
+        pop: 3, cost: 2, uniq: 4, type: "beachday"
+      },
       highlights: [
         { name: "Hibok-Hibok trek", desc: "4–5 часов, гид и пермит, крутой подъём. Вид на Минданао и Бохол. Если Катя устаёт — не идти, выбрать White Island.", pop: 2, cost: 2, uniq: 5, type: "must" },
         { name: "White Island", desc: "Белая песчаная коса в 10 минутах на лодке. Утром, пока нет жары и толп. Нет тени — вода, шляпа, крем.", pop: 3, cost: 2, uniq: 5, type: "must" },
@@ -91,16 +109,63 @@ window.TRIP = {
       ]
     },
     {
+      id: "siquijor",
+      name: "Сикихор",
+      coords: [9.19, 123.6],
+      mapType: "beach",
+      color: "#2dd4bf",
+      kicker: "Тихие пляжи, водопады и зелёный остров",
+      days: "по выбору · 3–4 ночи",
+      pop: 1, cost: 2, uniq: 5,
+      summary: "Седьмой остров для выбора: 72 км кольцевой дороги, белый песок Палитона, бирюзовые каскады Камбугахая и почти нет тур-автобусов. Это не Боракай: сюда едут за тишиной, закатами и медленными днями.",
+      why: "Если хочется убрать один попсовый остров и добавить спокойствия — Сикихор даёт пляжи без толп, водопады и зелёные холмы. Катя получает Палитон и закаты, Миша — кольцевую дорогу, водопад и снорклинг. Минус — сюда дольше добираться, и это ещё один отель.",
+      base: "San Juan — пляжная дорога, закаты, кафе и дайв-шопы. Larena — порт, практично на 1 ночь. Siquijor town — рынок и местная жизнь. Для 3–4 ночей лучше San Juan.",
+      eat: "Свежая рыба, гриль, кокосы, маленькие кафе вдоль пляжа. Ночная жизнь тихая: бар при отеле или ужин на закате. Катя: пиво/вино в курортных ресторанах. Миша: кофе и морепродукты.",
+      bike: "Скутер — лучший транспорт: кольцевая дорога, мало машин, но есть грунтовые участки и серпантин. Права A + IDP, шлем, не ездить ночью. Без прав — водитель/трицикл на день.",
+      beachDay: {
+        name: "Пляжный день",
+        beach: "Paliton Beach",
+        desc: "День на Палитоне: белый песок, пальмы, закат. Обед в San Juan, вечером — кафе и прогулка по пляжной дороге. Никаких водопадов и храмов — только пляж.",
+        pop: 2, cost: 1, uniq: 4, type: "beachday"
+      },
+      highlights: [
+        { name: "Paliton Beach", desc: "Белая песчаная бухта в San Juan, пальмы и закат. Утром почти никого; днём — местные и пара кафе. Не оставлять вещи без присмотра.", pop: 2, cost: 1, uniq: 4, type: "must" },
+        { name: "Salagdoong Beach", desc: "Пляж в Maria с водой невероятного цвета, скалами и водяной горкой. Прыжки — только если уверены в глубине и нет волн; есть спасатели.", pop: 2, cost: 2, uniq: 4, type: "must" },
+        { name: "Cambugahay Falls", desc: "Каскады с бирюзовой водой и тарзанкой в Lazi. Вход платный, купание в верхних чашах. Скользко; не прыгать в неизвестное место.", pop: 3, cost: 1, uniq: 4, type: "must" },
+        { name: "Lazi Church & Convent", desc: "Церковь Сан-Исидро и большой деревянный монастырь XIX века. Тихо, тенисто, по пути к водопаду. Уважительно, не заходить в закрытые залы.", pop: 1, cost: 1, uniq: 4, type: "culture" },
+        { name: "San Juan sunset strip", desc: "Пляжная дорога с кафе и барами: смотреть закат, пить кокос, никуда не спешить. Лучшее место для вечеров на Сикихоре.", pop: 2, cost: 1, uniq: 3, type: "beach" },
+        { name: "Old Enchanted Balete Tree", desc: "Старое дерево с источником и рыбками-докторами. Короткая остановка по дороге, не «аттракцион на полдня».", pop: 2, cost: 1, uniq: 3, type: "nature" }
+      ],
+      offbeat: [
+        { name: "Kagusuan Beach", desc: "Уединённая бухта в Maria, дорога грунтовая. Белый песок и скалы; ехать днём и не в дождь.", pop: 1, cost: 1, uniq: 4 },
+        { name: "Tulapos Marine Sanctuary", desc: "Снорклинг у Enrique Villanueva: кораллы и рыбы, меньше лодок, чем на популярных турах. Вход/гид обязательны.", pop: 1, cost: 2, uniq: 4 },
+        { name: "Mt. Bandilaan", desc: "Высшая точка острова, лес и смотровая. Прохладно утром; дорога узкая. Без гида легко, но лучше спросить на базе.", pop: 1, cost: 1, uniq: 3 }
+      ],
+      abandoned: [
+        { name: "Cang-isok House", desc: "Старый деревянный дом в Lazi, атмосферная остановка. Это частное наследие: смотреть снаружи, не заходить без разрешения.", pop: 1, cost: 1, uniq: 3, safe: "снаружи, днём, уважительно" },
+        { name: "Siquijor old town houses", desc: "Старые фасады вокруг площади Siquijor town. Жилые дома — не заходить во дворы и не фотографировать людей без разрешения.", pop: 1, cost: 1, uniq: 3, safe: "только снаружи" }
+      ]
+    },
+    {
       id: "cebu",
       name: "Себу-юг",
+      coords: [9.9333, 123.4],
+      mapType: "canyon",
+      color: "#34d399",
       kicker: "Каньонинг и горы",
-      days: "14–15 февраля · 2 ночи",
+      days: "13–15 февраля · 3 ночи",
       pop: 3, cost: 2, uniq: 4,
-      summary: "Юг Себу — не город, а Моалбоал/Бадиан/Алегрия. Главный день — каньонинг; Осменья — опция на закат, если останутся силы. Это блок Миши, но Катя тоже справится: прыжки до 4 м, высокие можно обходить.",
-      why: "Каньонинг — единственное место в маршруте, где нужно лезть в реку и прыгать. Осменья — зелёные горы и вид на остров, но не ставим его вторым обязательным пунктом в тот же день. Плюс сардины и черепахи у берега Моалбоала.",
+      summary: "Юг Себу — не город, а Моалбоал/Бадиан/Алегрия. Три ночи дают два полных дня: каньонинг и второй день на выбор — Осменья, сардины или пляж. Это блок Миши, но Катя тоже справится: прыжки до 4 м, высокие можно обходить.",
+      why: "Каньонинг — единственное место в маршруте, где нужно лезть в реку и прыгать. Осменья — зелёные горы и вид на остров, но не ставим его вторым обязательным пунктом в тот же день. Плюс сардины и черепахи у берега Моалбоала и тихий Lambug Beach.",
       base: "Moalboal — дайвинг, еда, кафе. Badian — ближе к каньонингу. 3 часа от аэропорта Себу.",
       eat: "Seafood в Moalboal, lechon, кафе. Катя: пиво/вино в барах на побережье. Миша: кофе, смузи.",
       bike: "Скутер по югу возможен, но серпантин и трафик. Для каньонинга лучше трансфер. Машина B + IDP — ок. Ночью не ездить.",
+      beachDay: {
+        name: "Пляжный день",
+        beach: "Panagsama / Basdaku",
+        desc: "День на пляже рядом с базой: снорклинг с сардинами у берега, обед, вечером — закат. Каньонинг оставляем на другой день, никуда не бежим.",
+        pop: 3, cost: 1, uniq: 3, type: "beachday"
+      },
       highlights: [
         { name: "Alegria canyoning (Wonderfalls)", desc: "Менее толпно, чем Kawasan. Прыжки до 12 м, но все optional: можно обойти. Гид, шлем, жилет. Для Миши 4 м — ок; выше — обходить.", pop: 2, cost: 3, uniq: 5, type: "must" },
         { name: "Kawasan canyoning", desc: "Классика и толпы. Ранний старт. Закрыт каждую третью среду месяца. Если хочется меньше людей — Alegria.", pop: 5, cost: 3, uniq: 4, type: "crowd" },
@@ -120,6 +185,9 @@ window.TRIP = {
     {
       id: "elnido",
       name: "Эль-Нидо",
+      coords: [11.1949, 119.401],
+      mapType: "lagoon",
+      color: "#38bdf8",
       kicker: "Лагуны, скалы и тихие пляжи",
       days: "16–18 февраля · 3 ночи",
       pop: 4, cost: 3, uniq: 5,
@@ -128,6 +196,12 @@ window.TRIP = {
       base: "Corong-Corong — закат, тише города, 10 минут до туров. Nacpan — пляж и тишина, 45 минут до города. Town — удобно, но шумно.",
       eat: "Seafood, liempo, mango shake. Кафе в Corong-Corong. Катя: вино в ресторанах, пиво. Миша: кофе, кокосы.",
       bike: "Скутер до Nacpan/Duli — да, но дороги грунтовые, пыль, дождь. Права A + IDP, шлем. Полиция в городе. Если A нет — машина/водитель.",
+      beachDay: {
+        name: "Пляжный день",
+        beach: "Nacpan / Duli",
+        desc: "День без лодок: Nacpan или Дули, пальмы, обед в шэке, вечером — Коронг-Коронг. Если хочется совсем тихо — Дули и грунтовая дорога.",
+        pop: 2, cost: 1, uniq: 4, type: "beachday"
+      },
       highlights: [
         { name: "Tour A (Big/Small Lagoon)", desc: "Главные лагуны. Только ранний старт или приватная лодка; Big Lagoon до 8:30. Иначе — лодки и толпы.", pop: 5, cost: 4, uniq: 5, type: "must" },
         { name: "Tour C (Hidden Beach, Matinloc)", desc: "Скрытые пляжи и скалы. Красиво, но много лодок. Альтернатива — Tour D.", pop: 5, cost: 4, uniq: 5, type: "crowd" },
@@ -150,6 +224,9 @@ window.TRIP = {
     {
       id: "coron",
       name: "Корон",
+      coords: [12.0, 120.2],
+      mapType: "lagoon",
+      color: "#818cf8",
       kicker: "Лагуны, рэки и тихий Culion",
       days: "19–20 февраля · 2 ночи",
       pop: 3, cost: 3, uniq: 5,
@@ -158,6 +235,12 @@ window.TRIP = {
       base: "Coron town — удобно, еда, туры. Busuanga — тише, природа, 30–45 минут до аэропорта. На 2 ночи — town.",
       eat: "Seafood, lato, kinilaw. Кафе в town. Катя: пиво/вино ограничено. Миша: кофе.",
       bike: "Не лучший остров для байка: город, трафик, основные точки — лодки. Скутер только до Maquinit/Tapyas. Машина/трицикл.",
+      beachDay: {
+        name: "Пляжный день",
+        beach: "Malcapuya / Banana",
+        desc: "Пляжный день на островах: белый песок, снорклинг, обед на лодке. Это лодочный день, но без гонки по Кайянгану и Twin Lagoon — если готовы отказаться от классики.",
+        pop: 2, cost: 3, uniq: 4, type: "beachday"
+      },
       highlights: [
         { name: "Kayangan Lake", desc: "Самая известная лагуна. Только ранний тур, до 8:30, иначе толпы. Смотровая и озеро.", pop: 5, cost: 4, uniq: 5, type: "must" },
         { name: "Twin Lagoon", desc: "Лагуна с известняковыми стенами. Ранний/поздний старт; течение. Красиво, но попса.", pop: 5, cost: 4, uniq: 5, type: "crowd" },
@@ -180,6 +263,9 @@ window.TRIP = {
     {
       id: "manila",
       name: "Манила",
+      coords: [14.5995, 120.9842],
+      mapType: "city",
+      color: "#fbbf24",
       kicker: "История + шопинг Кати",
       days: "7 и 21–22 февраля · 2 ночи",
       pop: 4, cost: 3, uniq: 3,
@@ -207,6 +293,65 @@ window.TRIP = {
       ]
     }
   ],
+
+  islandOrder: ["bohol", "siquijor", "camiguin", "cebu", "elnido", "coron"],
+
+  routePresets: [
+    {
+      id: "four-base",
+      name: "4 базы · Бохол + Палаван",
+      badge: "рекомендуется",
+      nights: { bohol: 5, cebu: 3, elnido: 3, coron: 2 },
+      desc: "Бохол 5, Себу-юг 3, Эль-Нидо 3, Корон 2. Без Камигина: минус паром и один отель, плюс два дня на Бохоле и день на Себу."
+    },
+    {
+      id: "three-base",
+      name: "3 базы · спокойно",
+      badge: "меньше всего переездов",
+      nights: { bohol: 5, cebu: 4, elnido: 4 },
+      desc: "Бохол 5, Себу-юг 4, Эль-Нидо 4. Корон выпадает, зато всего три островные базы и длинные дни без чемодана."
+    },
+    {
+      id: "siquijor",
+      name: "4 базы · с Сикихором",
+      badge: "непопсовый остров",
+      nights: { bohol: 4, siquijor: 3, cebu: 2, elnido: 4 },
+      desc: "Бохол 4, Сикихор 3, Себу-юг 2, Эль-Нидо 4. Вместо Корона — тихий Сикихор с Палитоном и водопадами."
+    },
+    {
+      id: "active",
+      name: "4 базы · активный",
+      badge: "вулкан и каньонинг",
+      nights: { bohol: 4, camiguin: 3, cebu: 3, elnido: 3 },
+      desc: "Бохол 4, Камигин 3, Себу-юг 3, Эль-Нидо 3. Больше байка, вулкана и каньонинга, меньше Палавана."
+    }
+  ],
+
+  connections: {
+    "manila|bohol": { mode: "flight", operator: "Cebu Pacific / PAL", duration: "1 ч 35", price: "6,5k PHP", status: "проверено", fromCoords: [14.5086, 121.0198], toCoords: [9.5583, 123.775], note: "Cebu Pacific 14:05 → 15:40 (6 461 PHP). После TK264 08:05 — большой запас. Багаж 20 кг докупить." },
+    "manila|cebu": { mode: "flight", operator: "Cebu Pacific / PAL", duration: "1 ч 20", price: "5–7k PHP", status: "уточнить", fromCoords: [14.5086, 121.0198], toCoords: [10.3075, 123.9794], note: "Манила → Себу, рейсы каждый час. Для маршрута с Себу-югом как первой базой." },
+    "manila|siquijor": { mode: "flight", operator: "via Cebu / Dumaguete", duration: "5–7 ч", price: "8–11k PHP", status: "уточнить", fromCoords: [14.5086, 121.0198], toCoords: [9.245, 123.594], note: "Прямых нет: Манила → Себу/Думагете, затем паром на Сикихор." },
+    "manila|camiguin": { mode: "flight", operator: "via Cebu", duration: "4–6 ч", price: "8–11k PHP", status: "уточнить", fromCoords: [14.5086, 121.0198], toCoords: [9.2536, 124.7075], note: "Прямых нет: Манила → Себу, затем Cebgo Себу → Камигин." },
+    "manila|elnido": { mode: "flight", operator: "via Cebu / Puerto Princesa", duration: "5–7 ч", price: "10–14k PHP", status: "уточнить", fromCoords: [14.5086, 121.0198], toCoords: [11.1949, 119.401], note: "Прямых стабильных нет. Обычно через Себу (Cebgo) или Пуэрто-Принсесу + ван." },
+    "manila|coron": { mode: "flight", operator: "via Cebu / Clark", duration: "4–6 ч", price: "8–12k PHP", status: "уточнить", fromCoords: [14.5086, 121.0198], toCoords: [12.1167, 119.9333], note: "С 29.03.2026 турбопропы убрали из NAIA в Clark. Проверять стыковку и терминал." },
+    "bohol|siquijor": { mode: "ferry", operator: "OceanJet / Aleson", duration: "2–2,5 ч", price: "~1,2k PHP", status: "уточнить", fromCoords: [9.64, 123.85], toCoords: [9.245, 123.594], note: "Tagbilaran → Larena (Siquijor). Утренний рейс удобнее; билеты брать заранее." },
+    "bohol|camiguin": { mode: "ferry", operator: "Super Shuttle Ferry", duration: "4,5 ч", price: "~1,000 PHP", status: "проверено", fromCoords: [9.65, 124.3667], toCoords: [9.2167, 124.7333], note: "Jagna → Balbagon, 14:30 → 19:00. При шторме — через Себу или ночь на Бохоле." },
+    "bohol|cebu": { mode: "ferry", operator: "OceanJet", duration: "2 ч", price: "~1,2k PHP", status: "уточнить", fromCoords: [9.64, 123.85], toCoords: [10.3075, 123.9794], note: "Tagbilaran → Cebu (Pier 1). Скоростной катер; приходить за 1 час, багаж взвешивают." },
+    "bohol|elnido": { mode: "flight", operator: "via Cebu", duration: "4–5 ч", price: "10–13k PHP", status: "уточнить", fromCoords: [9.5583, 123.775], toCoords: [11.1949, 119.401], note: "Прямых нет: Бохол → Себу, затем Cebgo Себу → Эль-Нидо." },
+    "bohol|coron": { mode: "flight", operator: "via Cebu / Manila", duration: "5–7 ч", price: "11–15k PHP", status: "уточнить", fromCoords: [9.5583, 123.775], toCoords: [12.1167, 119.9333], note: "Прямых нет. Через Себу или Манилу; лучше не в один день с длинным трансфером." },
+    "siquijor|cebu": { mode: "ferry", operator: "OceanJet / via Dumaguete", duration: "4–6 ч", price: "~1,5–2,5k PHP", status: "уточнить", fromCoords: [9.245, 123.594], toCoords: [10.3075, 123.9794], note: "Larena → Cebu или через Думагете + автобус/паром. Долгий день, не ставить ночной переезд." },
+    "siquijor|camiguin": { mode: "ferry", operator: "via Bohol / Dumaguete", duration: "6–8 ч", price: "2–3k PHP", status: "уточнить", fromCoords: [9.245, 123.594], toCoords: [9.2536, 124.7075], note: "Прямого удобного сообщения нет. Обычно через Бохол или Думагете; лучше не совмещать в одном маршруте." },
+    "siquijor|elnido": { mode: "flight", operator: "via Cebu", duration: "7–9 ч", price: "14–18k PHP", status: "уточнить", fromCoords: [9.245, 123.594], toCoords: [11.1949, 119.401], note: "Паром до Себу/Думагете + перелёт. Тяжёлый транзит; нужен запасной день." },
+    "siquijor|coron": { mode: "flight", operator: "via Cebu / Manila", duration: "8–10 ч", price: "15–20k PHP", status: "уточнить", fromCoords: [9.245, 123.594], toCoords: [12.1167, 119.9333], note: "Паром + перелёт через Себу/Манилу. Не в день вылета." },
+    "camiguin|cebu": { mode: "flight", operator: "Cebgo", duration: "50 мин", price: "4,2k PHP", status: "проверено", fromCoords: [9.2536, 124.7075], toCoords: [10.3075, 123.9794], note: "Cebgo 12:55 → 13:45, один рейс в день. После прилёта — трансфер в Moalboal/Badian 3–4 ч." },
+    "camiguin|elnido": { mode: "flight", operator: "via Cebu", duration: "5–6 ч", price: "14–18k PHP", status: "уточнить", fromCoords: [9.2536, 124.7075], toCoords: [11.1949, 119.401], note: "Через Себу; стыковка должна быть с запасом, Cebgo на Эль-Нидо не каждый час." },
+    "camiguin|coron": { mode: "flight", operator: "via Cebu / Manila", duration: "6–8 ч", price: "15–20k PHP", status: "уточнить", fromCoords: [9.2536, 124.7075], toCoords: [12.1167, 119.9333], note: "Через Себу или Манилу. Лучше разбить на два дня." },
+    "cebu|elnido": { mode: "flight", operator: "Cebgo (AirSWIFT)", duration: "1 ч 45", price: "12,7k PHP", status: "проверено", fromCoords: [10.3075, 123.9794], toCoords: [11.1949, 119.401], note: "Cebgo 16:35 → 18:20 (12 666 PHP). Есть 04:10 и 08:10/08:35. Багаж 7 кг ручной + 10 кг докупить." },
+    "cebu|coron": { mode: "flight", operator: "Cebgo / PAL", duration: "1 ч 15", price: "6–9k PHP", status: "уточнить", fromCoords: [10.3075, 123.9794], toCoords: [12.1167, 119.9333], note: "Прямой Себу → Корон; альтернатива — паром/катер, зависит от погоды." },
+    "elnido|coron": { mode: "flight", operator: "Cebgo (AirSWIFT)", duration: "40 мин", price: "8,5k PHP", status: "проверено", fromCoords: [11.1949, 119.401], toCoords: [12.1167, 119.9333], note: "Cebgo 12:05 → 12:45, единственный прямой 19 фев (8 537 PHP). Альтернатива — скоростной катер 3,5–4 ч." },
+    "coron|manila": { mode: "flight", operator: "PAL Express (via Cebu)", duration: "5 ч 40", price: "10,9k PHP", status: "проверено", fromCoords: [12.1167, 119.9333], toCoords: [14.5086, 121.0198], via: [10.3075, 123.9794], note: "Прямых нет. PAL Express 08:10 → 13:50 через Себу (стыковка 2 ч 50, 10 889 PHP)." },
+    "elnido|manila": { mode: "flight", operator: "via Cebu", duration: "5–7 ч", price: "12–16k PHP", status: "уточнить", fromCoords: [11.1949, 119.401], toCoords: [14.5086, 121.0198], via: [10.3075, 123.9794], note: "Через Себу; не в день TK85 без большого запаса." }
+  },
 
   days: [
     { date: "7 фев", dow: "вс", place: "Манила", title: "Прилёт TK264 08:05", desc: "Паспортный контроль, трансфер, отдых. Вечером — короткая прогулка / ужин. Ночь в Маниле.", type: "arrival" },
@@ -236,51 +381,53 @@ window.TRIP = {
   },
 
   basePlan: {
-    title: "Бохол-база",
-    tagline: "Один длинный дом вместо пяти чемоданов",
+    presetId: "four-base",
+    title: "4 базы · Бохол + Палаван",
+    tagline: "Четыре островные базы вместо шести остановок",
     nights: "Манила 1 · Бохол 5 · Себу-юг 3 · Эль-Нидо 3 · Корон 2 · Манила 1",
     days: [
-      { date: "7 фев", place: "Манила", nights: 1, note: "прилёт, отдых" },
-      { date: "8–12 фев", place: "Бохол / Панглао", nights: 5, note: "база: пляж, Шоколадные холмы, Баликасаг, Анда" },
-      { date: "13–15 фев", place: "Себу-юг", nights: 3, note: "каньонинг, Осменья, сардины" },
+      { date: "7 фев", place: "Манила", nights: 1, note: "прилёт, отдых, вечерняя прогулка" },
+      { date: "8–12 фев", place: "Бохол / Панглао", nights: 5, note: "пляж, Шоколадные холмы, Баликасаг, Анда" },
+      { date: "13–15 фев", place: "Себу-юг", nights: 3, note: "каньонинг, Осменья, сардины или пляж" },
       { date: "16–18 фев", place: "Эль-Нидо", nights: 3, note: "лагуны и тихие пляжи" },
       { date: "19–20 фев", place: "Корон", nights: 2, note: "Кайянган, Twin Lagoon" },
-      { date: "21–22 фев", place: "Манила", nights: 1, note: "полный день и вылет" }
+      { date: "21–22 фев", place: "Манила", nights: 1, note: "день, вечер, ночь в гостинице и вылет" }
     ],
     dayPlan: [
-      { date: "7 фев", place: "Манила", type: "arrival", title: "Прилёт TK264 08:05" },
-      { date: "8 фев", place: "Бохол", type: "transfer", title: "Перелёт Манила → Панглао" },
-      { date: "9 фев", place: "Бохол", type: "activity", title: "Шоколадные холмы + тарсиеры" },
-      { date: "10 фев", place: "Бохол", type: "activity", title: "Баликасаг + Virgin Island" },
-      { date: "11 фев", place: "Бохол", type: "activity", title: "Анда / Cabagnow / Quinale" },
-      { date: "12 фев", place: "Бохол", type: "activity", title: "Панглао: пляж и мотоцикл" },
-      { date: "13 фев", place: "Себу-юг", type: "transfer", title: "Паром Бохол → Себу, трансфер в Moalboal" },
-      { date: "14 фев", place: "Себу-юг", type: "activity", title: "Каньонинг Alegria" },
-      { date: "15 фев", place: "Себу-юг", type: "activity", title: "Осменья / сардины" },
-      { date: "16 фев", place: "Эль-Нидо", type: "transfer", title: "Перелёт Себу → Эль-Нидо" },
-      { date: "17 фев", place: "Эль-Нидо", type: "activity", title: "Tour A" },
-      { date: "18 фев", place: "Эль-Нидо", type: "activity", title: "Tour C или Duli/Nacpan" },
-      { date: "19 фев", place: "Корон", type: "transfer", title: "Перелёт Эль-Нидо → Корон" },
-      { date: "20 фев", place: "Корон", type: "activity", title: "Кайянган + Twin Lagoon" },
-      { date: "21 фев", place: "Манила", type: "transfer", title: "Корон → Манила через Себу" },
-      { date: "22 фев", place: "Манила", type: "departure", title: "Полный день + вылет 21:35" }
+      { date: "7 фев", dow: "вс", place: "Манила", type: "arrival", title: "Прилёт TK264 08:05", desc: "Паспортный контроль, трансфер, отдых. Вечером — короткая прогулка и ужин. Ночь в Маниле." },
+      { date: "8 фев", dow: "пн", place: "Бохол", type: "transfer", title: "Перелёт Манила → Панглао", desc: "Cebu Pacific 14:05 → 15:40. Заселение в Думалуане/Болоде, пляж и закат. Без туров в день перелёта." },
+      { date: "9 фев", dow: "вт", place: "Бохол", type: "activity", title: "Шоколадные холмы + тарсиеры", desc: "Ранний выезд 6:00–6:30, Chocolate Hills, Tarsier Sanctuary в Corella, Loboc и man-made forest. Вечером — ужин на Панглао." },
+      { date: "10 фев", dow: "ср", place: "Бохол", type: "activity", title: "Баликасаг + Virgin Island", desc: "Лодка с Панглао, черепахи и снорклинг. Вернуться до жары. После — отдых на базе." },
+      { date: "11 фев", dow: "чт", place: "Бохол", type: "activity", title: "Анда / Quinale / Cabagnow", desc: "Длинный day trip на восток Бохола: белый песок Кинале, Cabagnow Cave Pool, рис террасы. Выезд ранний, возвращение к вечеру." },
+      { date: "12 фев", dow: "пт", place: "Бохол", type: "activity", title: "Пляжный день на Панглао", desc: "Никаких туров: Думалуан или Болод, обед в кафе, вечером — Алона или закат на базе. Собираем чемодан назавтра." },
+      { date: "13 фев", dow: "сб", place: "Себу-юг", type: "transfer", title: "Паром Бохол → Себу, трансфер в Moalboal", desc: "Tagbilaran → Cebu, около 2 часов. Затем трансфер на юг 3–4 часа. День переезда — без активностей, вечером море и ужин." },
+      { date: "14 фев", dow: "вс", place: "Себу-юг", type: "activity", title: "Каньонинг Alegria", desc: "Утром каньонинг, прыжки до 4 м (высокие обходить). После — обед и Lambug Beach. Вечером отдых, без второго тура." },
+      { date: "15 фев", dow: "пн", place: "Себу-юг", type: "activity", title: "Осменья или сардины / пляж", desc: "На выбор: рассвет на Осменье, сардины и черепахи у Панагсамы или тихий пляж. Без спешки, вечером — закат." },
+      { date: "16 фев", dow: "вт", place: "Эль-Нидо", type: "transfer", title: "Перелёт Себу → Эль-Нидо", desc: "Cebgo 16:35 → 18:20. Выезд из Moalboal около 12:30. Заселение в Corong-Corong или Nacpan, поздний ужин." },
+      { date: "17 фев", dow: "ср", place: "Эль-Нидо", type: "activity", title: "Tour A: Big/Small Lagoon", desc: "Ранний старт или приватная лодка, Big Lagoon до 8:30. После обеда — отдых, не ставить второй тур." },
+      { date: "18 фев", dow: "чт", place: "Эль-Нидо", type: "activity", title: "Пляжный день: Nacpan / Duli", desc: "День без лодок: Nacpan или Дули, пальмы, обед в шэке. Вечером — Коронг-Коронг и закат." },
+      { date: "19 фев", dow: "пт", place: "Корон", type: "transfer", title: "Перелёт Эль-Нидо → Корон", desc: "Cebgo 12:05 → 12:45. Заселение, отдых. Вечером — Maquinit Hot Spring или ужин в town." },
+      { date: "20 фев", dow: "сб", place: "Корон", type: "activity", title: "Кайянган + Twin Lagoon", desc: "Ранний тур, пока нет толп. После обеда — отдых или Maquinit. Culion/Black Island — альтернатива этому туру, не вместе." },
+      { date: "21 фев", dow: "вс", place: "Манила", type: "transfer", title: "Корон → Манила через Себу", desc: "PAL Express 08:10 → 13:50, стыковка в Себу 2 ч 50. Заселение в Makati/BGC/Pasay. Вечером — Poblacion или молл." },
+      { date: "22 фев", dow: "пн", place: "Манила", type: "departure", title: "День в Маниле + вылет 21:35", desc: "Intramuros/Binondo утром, шопинг днём, аэропорт к 18:30. Ночь перед вылетом уже в гостинице, без переездов." }
     ],
     pros: [
-      "5 ночей на Бохоле — один отель, один чемодан, день-поездки по острову.",
-      "Минус Камигин и паром: на один переезд меньше, логистика проще.",
-      "Себу-юг 3 ночи: каньонинг без спешки, Осменья и сардины с запасом."
+      "Всего 4 островные базы: Бохол, Себу-юг, Эль-Нидо, Корон. Меньше чемоданов и переездов.",
+      "5 ночей на Бохоле — один отель, пляж и day trips по острову без спешки.",
+      "Себу-юг 3 ночи: каньонинг, Осменья и сардины с запасом, а не галопом.",
+      "Манила — день, вечер и ночь в гостинице перед вылетом TK85."
     ],
     cons: [
       "Нет Камигина: вулкан Хибок-Хибок, White Island и горячие источники выпадают.",
-      "Бохол — не «горный» остров: горы остаются только на Осменье.",
+      "Корон всего 2 ночи: один полный день, Culion и Black Island — на другой раз.",
       "5 ночей на Бохоле могут надоесть, если не любить пляж и day trips."
     ],
     legs: [
-      { from: "Манила", to: "Бохол", mode: "flight", fromCoords: [14.5086, 121.0198], toCoords: [9.5583, 123.775], duration: "1 ч 35", operator: "Cebu Pacific" },
-      { from: "Бохол", to: "Себу", mode: "ferry", fromCoords: [9.65, 123.85], toCoords: [10.3075, 123.9794], duration: "2 ч", operator: "OceanJet" },
-      { from: "Себу", to: "Эль-Нидо", mode: "flight", fromCoords: [10.3075, 123.9794], toCoords: [11.1949, 119.401], duration: "1 ч 45", operator: "Cebgo" },
-      { from: "Эль-Нидо", to: "Корон", mode: "flight", fromCoords: [11.1949, 119.401], toCoords: [12.1167, 119.9333], duration: "40 мин", operator: "Cebgo" },
-      { from: "Корон", to: "Манила", mode: "flight", fromCoords: [12.1167, 119.9333], toCoords: [14.5086, 121.0198], via: [10.3075, 123.9794], duration: "5 ч 40", operator: "PAL/Cebgo via Cebu" }
+      { from: "Манила", to: "Бохол", mode: "flight", fromCoords: [14.5086, 121.0198], toCoords: [9.5583, 123.775], duration: "1 ч 35", operator: "Cebu Pacific / PAL", price: "6,5k PHP", status: "проверено", note: "Cebu Pacific 14:05 → 15:40 (6 461 PHP). После TK264 08:05 — большой запас." },
+      { from: "Бохол", to: "Себу", mode: "ferry", fromCoords: [9.64, 123.85], toCoords: [10.3075, 123.9794], duration: "2 ч", operator: "OceanJet", price: "~1,2k PHP", status: "уточнить", note: "Tagbilaran → Cebu (Pier 1). Приходить за 1 час, багаж взвешивают." },
+      { from: "Себу", to: "Эль-Нидо", mode: "flight", fromCoords: [10.3075, 123.9794], toCoords: [11.1949, 119.401], duration: "1 ч 45", operator: "Cebgo (AirSWIFT)", price: "12,7k PHP", status: "проверено", note: "Cebgo 16:35 → 18:20 (12 666 PHP). Багаж 7 кг ручной + 10 кг докупить." },
+      { from: "Эль-Нидо", to: "Корон", mode: "flight", fromCoords: [11.1949, 119.401], toCoords: [12.1167, 119.9333], duration: "40 мин", operator: "Cebgo (AirSWIFT)", price: "8,5k PHP", status: "проверено", note: "Cebgo 12:05 → 12:45, единственный прямой 19 фев (8 537 PHP)." },
+      { from: "Корон", to: "Манила", mode: "flight", fromCoords: [12.1167, 119.9333], toCoords: [14.5086, 121.0198], via: [10.3075, 123.9794], duration: "5 ч 40", operator: "PAL Express via Cebu", price: "10,9k PHP", status: "проверено", note: "PAL Express 08:10 → 13:50 через Себу, стыковка 2 ч 50 (10 889 PHP)." }
     ],
     stops: [
       { id: "manila", name: "Манила", coords: [14.5995, 120.9842], type: "city", color: "#fbbf24", nights: 1, days: "7 фев", note: "Старт" },
@@ -295,14 +442,14 @@ window.TRIP = {
   budget: {
     scenarios: [
       { name: "Эконом", range: "130–145k ₽", desc: "Гестхаусы, катер Эль-Нидо–Корон вместо перелёта, групповые туры, минимум алкоголя.", color: "emerald" },
-      { name: "Цель", range: "150–175k ₽", desc: "Бунгало 2,5–3,5k PHP, все ATR-перелёты, умеренная еда. Живые цены — ближе к 166k.", color: "cyan" },
+      { name: "Цель", range: "150–175k ₽", desc: "Бунгало 2,5–3,5k PHP, все ATR-перелёты, умеренная еда. Живые цены — ближе к 159k.", color: "cyan" },
       { name: "С запасом", range: "180–200k ₽", desc: "Лучшее жильё, приватные лодки, максимум комфорта. Чартер Caravan — отдельно, вне этих 200k.", color: "violet" }
     ],
     defaults: {
       hotel: 2500,
       food: 1300,
       activities: 13000,
-      flights: 42700,
+      flights: 38600,
       ferries: 4000,
       smallPlane: 3000,
 
@@ -318,12 +465,11 @@ window.TRIP = {
     { group: "Права", text: "Категория A сдана, IDP с категорией A получен", critical: true },
     { group: "Права", text: "Копия прав/IDP, фото rental-договора и байка", critical: true },
     { group: "Билеты", text: "Манила → Бохол куплен", critical: true },
-    { group: "Билеты", text: "Камигин → Себу куплен", critical: true },
     { group: "Билеты", text: "Себу → Эль-Нидо куплен (цена/багаж)", critical: true },
     { group: "Билеты", text: "Эль-Нидо → Корон куплен", critical: true },
     { group: "Билеты", text: "Корон → Манила куплен", critical: true },
-    { group: "Паром", text: "Jagna → Camiguin: дата и время подтверждены", critical: true },
-    { group: "Жильё", text: "Бохол 3 ночи, Камигин 3, Себу 2, Эль-Нидо 3, Корон 2, Манила 1+1", critical: false },
+    { group: "Паром", text: "Бохол → Себу: паром OceanJet, дата и время подтверждены", critical: true },
+    { group: "Жильё", text: "Бохол 5 ночей, Себу 3, Эль-Нидо 3, Корон 2, Манила 1+1", critical: false },
     { group: "Деньги", text: "Виртуальная карта протестирована (3DS, PHP)", critical: true },
     { group: "Деньги", text: "Запасная карта + наличные USD/EUR", critical: true },
     { group: "Связь", text: "eSIM / местная SIM, офлайн-карты скачаны", critical: false },
@@ -332,7 +478,7 @@ window.TRIP = {
     { group: "Вещи", text: "Трекинговые сандалии/кроссовки для каньонинга", critical: true },
     { group: "Бронь", text: "Каньонинг (Alegria/Kawasan) забронирован", critical: false },
     { group: "Бронь", text: "Тур A/Coron tour забронирован на раннее утро", critical: false },
-    { group: "Бронь", text: "Скутер на Камигине забронирован / водитель", critical: true }
+    { group: "Бронь", text: "Скутер на Бохоле/Себу забронирован / водитель", critical: true }
   ],
 
   sources: [
@@ -350,6 +496,8 @@ window.TRIP = {
     { label: "Camiguin offbeat: Binangawan, Taguines", url: "https://www.txaletadecamiguin.com/guides/things-to-do-in-camiguin" },
     { label: "El Nido offbeat: Duli, Taytay", url: "https://www.kateandmikestravels.com/post/duli-beach-el-nido-things-to-do" },
     { label: "Coron offbeat: Culion, история", url: "https://en.wikipedia.org/wiki/Culion" },
+    { label: "Сикихор: Paliton, Salagdoong, Cambugahay", url: "https://en.wikipedia.org/wiki/Siquijor" },
+    { label: "OceanJet: Tagbilaran–Cebu", url: "https://www.oceanjet.net/" },
     { label: "eTravel: официальный портал", url: "https://etravel.gov.ph/" }
   ]
 };

@@ -1,0 +1,9 @@
+# Секреты и локальные файлы — не коммитить
+secrets/
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+Thumbs.db
+node_modules/
