@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://smirnov-ms.github.io/philippines-2027/sitemap.xml

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Планировщик путешествия по Филиппинам — острова, карта, календарь и чек-лист</title>
+  <meta name="description" content="Соберите свой маршрут по Филиппинам: Корон, Палаван, Бохол и Манила. Выбирайте острова и ночи, отмечайте активности, смотрите план по дням, карту из 53 точек, чек-лист и памятки. Бесплатный планировщик без готовых шаблонов.">
+  <meta name="keywords" content="Филиппины, планировщик путешествия, маршрут по Филиппинам, Корон, Эль-Нидо, Палаван, Бохол, Панглао, Манила, карта, календарь поездки, чек-лист, памятки">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://smirnov-ms.github.io/philippines-2027/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Планировщик путешествия по Филиппинам — острова, карта, календарь">
+  <meta property="og:description" content="Соберите свой маршрут по Филиппинам: острова, активности, карта, календарь по дням, чек-лист и памятки.">
+  <meta property="og:url" content="https://smirnov-ms.github.io/philippines-2027/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Планировщик путешествия по Филиппинам">
+  <meta name="twitter:description" content="Острова, активности, карта, календарь, чек-лист и памятки в одном приложении.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2367e8f9'/%3E%3Ctext x='32' y='43' font-size='27' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23061014'%3EPH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="assets/v3/base.css">
+  <link rel="stylesheet" href="assets/v3/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Планировщик путешествия по Филиппинам",
+        "url": "https://smirnov-ms.github.io/philippines-2027/",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "ru",
+        "description": "Бесплатный планировщик поездки по Филиппинам: выбор островов и ночей, активности, карта достопримечательностей, календарь по дням, чек-лист и памятки.",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Как пользоваться планировщиком путешествия по Филиппинам?",
+            "acceptedAnswer": { "@type": "Answer", "text": "В конструкторе добавьте острова, укажите количество ночей и при необходимости поменяйте порядок. Затем на вкладке «Острова» отметьте активности и туры, а на вкладке «Календарь» посмотрите готовый план по дням. Карта, чек-лист и памятки доступны отдельными вкладками." }
+          },
+          {
+            "@type": "Question",
+            "name": "Какие острова и направления есть в планировщике?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Корон, Палаван с тремя базами (Эль-Нидо, Порт-Бартон, Сан-Висенте), Бохол и Панглао, а также Манила. Для каждого направления собраны активности, советы по транспорту и точки на карте." }
+          },
+          {
+            "@type": "Question",
+            "name": "Нужно ли выбирать готовый маршрут?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Нет. Планировщик не навязывает готовые схемы: вы сами выбираете острова, количество ночей и порядок переездов. Календарь и карта пересчитываются автоматически под ваш выбор." }
+          },
+          {
+            "@type": "Question",
+            "name": "Сохраняются ли отметки и выбранный план?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Да, выбранные острова, ночи, активности и галочки чек-листа сохраняются в локальном хранилище браузера. Их можно распечатать или изменить в любой момент." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-row">
+      <a href="#plan" class="flex-wrap" style="text-decoration:none;gap:10px" data-goto="plan" aria-label="Планировщик путешествия по Филиппинам">
+        <span class="brand-mark">PH</span>
+        <span class="brand-copy"><b>Филиппины · планировщик</b><span>острова, карта, календарь</span></span>
+      </a>
+      <nav class="nav-scroll" aria-label="Разделы планировщика">
+        <button class="nav-btn active" data-tab="plan">План</button>
+        <button class="nav-btn" data-tab="islands">Острова</button>
+        <button class="nav-btn" data-tab="map">Карта</button>
+        <button class="nav-btn" data-tab="calendar">Календарь</button>
+        <button class="nav-btn" data-tab="checklist">Чек-лист</button>
+        <button class="nav-btn" data-tab="memos">Памятки</button>
+      </nav>
+      <div class="topbar-actions">
+        <button class="btn-ghost btn-sm" data-print aria-label="Печать"><span class="label">Печать</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container v2-page">
+    <!-- ================= PLAN ================= -->
+    <section class="tab-panel active" id="panel-plan">
+      <div class="v2-hero">
+        <div class="v2-hero-copy">
+          <div class="section-kicker">Планировщик путешествия · Филиппины</div>
+          <h1 class="gradient-text">Филиппины<br>без готовых шаблонов</h1>
+          <p class="lead">Соберите собственную поездку по островам: выберите, где и сколько ночей провести, отметьте туры и пляжи — карта, календарь по дням, чек-лист и памятки соберутся автоматически.</p>
+          <div class="flex-wrap">
+            <span class="badge badge-cyan">4 направления</span>
+            <span class="badge badge-indigo">53 точки на карте</span>
+            <span class="badge badge-emerald">календарь по слотам</span>
+            <span class="badge badge-amber">без дат и шаблонов</span>
+          </div>
+          <div class="flex-wrap mt-2">
+            <button class="btn-primary" data-goto="islands">Выбрать активности</button>
+            <button class="btn-ghost" data-goto="map">Карта точек</button>
+            <button class="btn-ghost" data-print>Распечатать</button>
+          </div>
+        </div>
+        <div class="v2-hero-side" id="hero-side"></div>
+      </div>
+
+      <div id="plan-content" class="mt-3"></div>
+
+      <section class="seo-section" aria-labelledby="how-title">
+        <div class="card">
+          <div class="section-kicker">Как это устроено</div>
+          <h2 class="section-title" id="how-title" style="font-size:1.7rem">Соберите план за четыре шага</h2>
+          <p class="p-small" style="max-width:82ch">Планировщик помогает пройти путь от идеи до готового расписания: без привязки к конкретным датам, отелям и готовым маршрутам. Всё, что вы выберете, сохраняется в браузере и пересчитывается на лету.</p>
+          <div class="how-steps mt-2">
+            <div class="how-step"><div class="n">01</div><b>Выберите острова</b><span>Корон, Палаван, Бохол/Панглао и Манила. Добавляйте только то, что действительно хотите увидеть.</span></div>
+            <div class="how-step"><div class="n">02</div><b>Задайте ночи и порядок</b><span>Меняйте количество ночей на каждом острове и переставляйте переезды стрелками.</span></div>
+            <div class="how-step"><div class="n">03</div><b>Отметьте активности</b><span>Туры, пляжи, смотровые площадки и вечера. На Палаване можно переключить базу.</span></div>
+            <div class="how-step"><div class="n">04</div><b>Смотрите календарь и карту</b><span>План по дням и слотам, 53 проверенные точки на карте, чек-лист и памятки в дорогу.</span></div>
+          </div>
+        </div>
+
+        <div class="card mt-3">
+          <div class="section-kicker">Частые вопросы</div>
+          <h2 class="section-title" id="faq-title" style="font-size:1.7rem">Что нужно знать перед стартом</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Почему в планировщике нет конкретных дат?</summary>
+              <p>Даты у каждого путешественника свои, а сезон, цены и расписания меняются. Планировщик собирает скелет поездки по ночам и дням: «День 1», «День 2» и так далее. Когда даты появятся, привяжите их к готовому плану и проверьте билеты, паромы и жильё.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Чем полезны острова, карта и календарь вместе?</summary>
+              <p>Активности автоматически раскладываются по свободным слотам: полный тур занимает утро и день, короткая прогулка — один слот, вечерние дела — вечер. Если на острове не хватает ночей, планировщик подскажет, что не поместилось.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Насколько точны цены активностей?</summary>
+              <p>Суммы указаны в филиппинских песо и служат ориентиром за человека. Перед покупкой проверяйте цену и условия у оператора или отеля: сезон, размер группы и включённые сборы могут менять стоимость.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Можно ли распечатать план и памятки?</summary>
+              <p>Да. На каждой вкладке есть кнопка «Печать»: план, календарь, чек-лист и памятки подготовлены для печати. Отметки чек-листа и выбранный маршрут сохраняются в браузере.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Подходит ли планировщик для короткой поездки?</summary>
+              <p>Да. Уберите лишние острова, оставьте 2–4 ночи и одну-две активности на базу. Карта и памятки пригодятся даже в коротком отпуске.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <noscript>
+        <div class="card mt-3">
+          <h2 class="h3">Филиппины: Корона, Палаван, Бохол и Манила</h2>
+          <p class="p-small">Интерактивный планировщик требует JavaScript. Без него доступно описание направлений: Корон — лагуны и затонувшие корабли; Палаван — Эль-Нидо, Порт-Бартон и Сан-Висенте; Бохол и Панглао — пляжи, рифы и шоколадные холмы; Манила — старый город и пересадки. Карта, календарь, чек-лист и памятки работают в браузере с включённым JavaScript.</p>
+        </div>
+      </noscript>
+    </section>
+
+    <!-- ================= ISLANDS ================= -->
+    <section class="tab-panel" id="panel-islands">
+      <div id="islands-content"></div>
+    </section>
+
+    <!-- ================= MAP ================= -->
+    <section class="tab-panel" id="panel-map">
+      <div class="flex-between" style="align-items:flex-end;flex-wrap:wrap">
+        <div>
+          <div class="section-kicker">Карта</div>
+          <h2 class="section-title">Точки на земле и в воде</h2>
+          <p class="p-small" style="max-width:80ch">Пляжи, лагуны, рифы, города и храмы. Координаты сверены по OpenStreetMap, Wikipedia и дайв-гидам; у каждой точки есть ссылка на источник и Google Maps. Слой карты — OpenStreetMap.</p>
+        </div>
+        <div class="flex-wrap">
+          <button class="filter-btn" data-print>Печать списка</button>
+        </div>
+      </div>
+      <div class="card mt-2">
+        <div class="flex-between" style="align-items:flex-start;flex-wrap:wrap;gap:10px">
+          <div><div class="section-kicker">Фильтр по острову</div><div class="map-filters mt-1" id="map-filter-island"></div></div>
+          <div><div class="section-kicker">Тип точки</div><div class="map-filters mt-1" id="map-filter-type"></div></div>
+        </div>
+      </div>
+      <div class="map-layout mt-2">
+        <aside class="glass map-side">
+          <div id="map-list" style="padding:8px 10px"></div>
+        </aside>
+        <div class="map-shell"><div id="map"></div></div>
+      </div>
+      <div class="map-legend mt-2">
+        <span><i class="legend-dot" style="background:#22d3ee"></i>пляж / вода</span>
+        <span><i class="legend-dot" style="background:#c084fc"></i>must see</span>
+        <span><i class="legend-dot" style="background:#34d399"></i>необычное</span>
+        <span><i class="legend-dot" style="background:#fbbf24"></i>еда / город</span>
+        <span class="muted">Пунктир — порядок островов в вашем плане.</span>
+      </div>
+    </section>
+
+    <!-- ================= CALENDAR ================= -->
+    <section class="tab-panel" id="panel-calendar">
+      <div id="calendar-content"></div>
+    </section>
+
+    <!-- ================= CHECKLIST ================= -->
+    <section class="tab-panel" id="panel-checklist">
+      <div id="checklist-content"></div>
+    </section>
+
+    <!-- ================= MEMOS ================= -->
+    <section class="tab-panel" id="panel-memos">
+      <div id="memos-content"></div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="flex-between" style="flex-wrap:wrap;gap:10px">
+        <span>Планировщик путешествия по Филиппинам · острова, карта, календарь, чек-лист и памятки.</span>
+        <span><a href="#plan" data-goto="plan">Наверх</a></span>
+      </div>
+      <div class="mt-1">Цены и расписания — ориентир, не бронь: проверяйте их при покупке. Фотографии: Wikimedia Commons, авторы указаны на карточках. Карта: OpenStreetMap.</div>
+    </footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/v3/poi.js"></script>
+  <script src="assets/v3/data.js"></script>
+  <script src="assets/v3/photos.js"></script>
+  <script src="assets/v3/app.js"></script>
+</body>
+</html>

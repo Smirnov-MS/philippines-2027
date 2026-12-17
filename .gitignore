@@ -1,0 +1,14 @@
+# Секреты, локальные заметки и архив старой версии — не коммитить
+secrets/
+.env
+.env.*
+!env.example
+*.local
+.DS_Store
+Thumbs.db
+node_modules/
+PROJECT_STATE.md
+BOOKINGS.md
+брони/
+_archive-v2/
+philippines-plan.zip
