@@ -370,5 +370,89 @@ window.V3_PHOTO_CREDITS = {
     "license": "CC BY 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:San_Vicente,_Fruit_salad,_Breakfast,_Palawan,_Philippines.jpg",
     "short": "Vyacheslav Argenberg / CC BY 4.0"
+  },
+  "assets/v3/photos/camiguin-hibok.jpg": {
+    "title": "Mount Hibok Hibok.jpg",
+    "author": "Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AMount_Hibok_Hibok.jpg",
+    "short": "Wikimedia Commons / CC BY 2.0"
+  },
+  "assets/v3/photos/camiguin-white.jpg": {
+    "title": "The White Island of Camiguin.jpg",
+    "author": "Wilborne Ian Lustre",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AThe_White_Island_of_Camiguin.jpg",
+    "short": "Wilborne Ian Lustre / CC BY-SA 4.0"
+  },
+  "assets/v3/photos/camiguin-mantigue.jpg": {
+    "title": "White Beach in Mantigue Island, Camiguin.jpg",
+    "author": "Khdamayo",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWhite_Beach_in_Mantigue_Island%2C_Camiguin.jpg",
+    "short": "Khdamayo / CC0"
+  },
+  "assets/v3/photos/camiguin-sunken.jpg": {
+    "title": "Sunken Cemetery - Camiguin - panoramio.jpg",
+    "author": "jackylim",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3ASunken_Cemetery_-_Camiguin_-_panoramio.jpg",
+    "short": "jackylim / CC BY-SA 3.0"
+  },
+  "assets/v3/photos/camiguin-tuasan.jpg": {
+    "title": "Tuasan Falls plunge pool.jpg",
+    "author": "Wolfgang Hägele",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3ATuasan_Falls_plunge_pool.jpg",
+    "short": "Wolfgang Hägele / CC BY-SA 4.0"
+  },
+  "assets/v3/photos/siquijor-paliton.jpg": {
+    "title": "Paliton Beach, Siquijor, Philippines.JPG",
+    "author": "Checawey",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3APaliton_Beach%2C_Siquijor%2C_Philippines.JPG",
+    "short": "Checawey / CC BY-SA 3.0"
+  },
+  "assets/v3/photos/siquijor-salagdoong.jpg": {
+    "title": "Salagdoong Beach Siquijor-Daylight.jpg",
+    "author": "Genpasaporte2",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3ASalagdoong_Beach_Siquijor-Daylight.jpg",
+    "short": "Genpasaporte2 / CC BY-SA 4.0"
+  },
+  "assets/v3/photos/siquijor-island.jpg": {
+    "title": "Siquijor Island Philippines.jpg",
+    "author": "Gramovill",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3ASiquijor_Island_Philippines.jpg",
+    "short": "Gramovill / CC BY-SA 4.0"
+  },
+  "assets/v3/photos/cebu-kawasan.jpg": {
+    "title": "Kawasan Falls Level 1, Badian, Cebu in 2026.jpg",
+    "author": "A.C.T. Alejandre",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AKawasan_Falls_Level_1%2C_Badian%2C_Cebu_in_2026.jpg",
+    "short": "A.C.T. Alejandre / CC BY-SA 4.0"
+  },
+  "assets/v3/photos/cebu-osmena.jpg": {
+    "title": "Osmeña Peak (Mantalongon, Dalaguete, Cebu; 01-20-2023).jpg",
+    "author": "Patrickroque01",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AOsme%C3%B1a_Peak_(Mantalongon%2C_Dalaguete%2C_Cebu%3B_01-20-2023).jpg",
+    "short": "Patrickroque01 / CC BY-SA 4.0"
+  },
+  "assets/v3/photos/cebu-moalboal.jpg": {
+    "title": "Moalboal 2025-07-05 021.jpg",
+    "author": "Martin Michlmayr",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AMoalboal_2025-07-05_021.jpg",
+    "short": "Martin Michlmayr / CC BY-SA 4.0"
+  },
+  "assets/v3/photos/cebu-badian.jpg": {
+    "title": "The Badian Highlands Sunset.jpg",
+    "author": "Jabentain123",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AThe_Badian_Highlands_Sunset.jpg",
+    "short": "Jabentain123 / CC BY-SA 4.0"
   }
 };

@@ -1171,5 +1171,443 @@ window.V3_POI = {
         }
       ]
     }
+  },
+  "siquijor": {
+    "siquijor-paliton": {
+      "name": "Paliton Beach",
+      "type": "beach",
+      "coords": [
+        9.1784,
+        123.4612
+      ],
+      "desc": "Белая песчаная бухта на юго-западе Сикихора: пальмы, спокойная вода и закаты. Утром почти безлюдно.",
+      "photo": "assets/v3/photos/siquijor-paliton.jpg",
+      "links": [
+        {
+          "label": "Wikivoyage: Сикихор",
+          "url": "https://en.wikivoyage.org/wiki/Siquijor",
+          "type": "guide"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.1784,123.4612",
+          "type": "map"
+        }
+      ]
+    },
+    "siquijor-salagdoong": {
+      "name": "Salagdoong Beach",
+      "type": "beach",
+      "coords": [
+        9.2126,
+        123.6809
+      ],
+      "desc": "Пляж в Марии с яркой бирюзовой водой, скалами и водной горкой. Есть спасатели; прыжки — на свой страх и риск.",
+      "photo": "assets/v3/photos/siquijor-salagdoong.jpg",
+      "links": [
+        {
+          "label": "Wikivoyage: Сикихор",
+          "url": "https://en.wikivoyage.org/wiki/Siquijor",
+          "type": "guide"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.2126,123.6809",
+          "type": "map"
+        }
+      ]
+    },
+    "siquijor-cambugahay": {
+      "name": "Cambugahay Falls",
+      "type": "must",
+      "coords": [
+        9.1401,
+        123.6267
+      ],
+      "desc": "Каскады с бирюзовой водой и тарзанкой в Лази. Популярное место, лучше приезжать утром; камни скользкие.",
+      "photo": "assets/v3/photos/siquijor-island.jpg",
+      "links": [
+        {
+          "label": "Wikivoyage: Сикихор",
+          "url": "https://en.wikivoyage.org/wiki/Siquijor",
+          "type": "guide"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.1401,123.6267",
+          "type": "map"
+        }
+      ]
+    },
+    "siquijor-lazi": {
+      "name": "Церковь и монастырь Лази",
+      "type": "offbeat",
+      "coords": [
+        9.1279,
+        123.6338
+      ],
+      "desc": "Церковь Сан-Исидро и старый деревянный монастырь XIX века. Тихое историческое место, одежда закрывает плечи и колени.",
+      "links": [
+        {
+          "label": "Wikipedia: Lazi",
+          "url": "https://en.wikipedia.org/wiki/Lazi,_Siquijor",
+          "type": "wiki"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.1279,123.6338",
+          "type": "map"
+        }
+      ]
+    },
+    "siquijor-sanjuan": {
+      "name": "San Juan sunset strip",
+      "type": "food",
+      "coords": [
+        9.1584,
+        123.4934
+      ],
+      "desc": "Пляжная дорога с кафе, барами и лучшими закатами острова. Удобно остановиться на ужин и прогулку.",
+      "links": [
+        {
+          "label": "Wikipedia: San Juan",
+          "url": "https://en.wikipedia.org/wiki/San_Juan,_Siquijor",
+          "type": "wiki"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.1584,123.4934",
+          "type": "map"
+        }
+      ]
+    },
+    "siquijor-balete": {
+      "name": "Старое дерево бальте",
+      "type": "offbeat",
+      "coords": [
+        9.1209,
+        123.5755
+      ],
+      "desc": "Огромное старое дерево с источником у подножия. Короткая остановка по пути между водопадами и Лази.",
+      "links": [
+        {
+          "label": "Wikivoyage: Сикихор",
+          "url": "https://en.wikivoyage.org/wiki/Siquijor",
+          "type": "guide"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.1209,123.5755",
+          "type": "map"
+        }
+      ]
+    },
+    "siquijor-tulapos": {
+      "name": "Tulapos Marine Sanctuary",
+      "type": "beach",
+      "coords": [
+        9.2835,
+        123.6434
+      ],
+      "desc": "Морской заповедник у Энрике-Вильянуэвы: снорклинг, кораллы и рыбы. Вход и гид обязательны, лодок меньше, чем на популярных турах.",
+      "links": [
+        {
+          "label": "Wikivoyage: Сикихор",
+          "url": "https://en.wikivoyage.org/wiki/Siquijor",
+          "type": "guide"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.2835,123.6434",
+          "type": "map"
+        }
+      ]
+    }
+  },
+  "camiguin": {
+    "camiguin-hibok-hibok": {
+      "name": "Вулкан Хибок-Хибок",
+      "type": "must",
+      "coords": [
+        9.1994,
+        124.6758
+      ],
+      "desc": "Действующий вулкан в центре Камигина. Подъём с гидом и пермитом занимает 4–5 часов; вид на Минданао и Бохол.",
+      "photo": "assets/v3/photos/camiguin-hibok.jpg",
+      "links": [
+        {
+          "label": "Wikipedia: Mount Hibok-Hibok",
+          "url": "https://en.wikipedia.org/wiki/Mount_Hibok-Hibok",
+          "type": "wiki"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.1994,124.6758",
+          "type": "map"
+        }
+      ]
+    },
+    "camiguin-white-island": {
+      "name": "White Island",
+      "type": "beach",
+      "coords": [
+        9.258,
+        124.6555
+      ],
+      "desc": "Белая песчаная коса в 10 минутах на лодке от берега. Тени нет, поэтому лучше приезжать рано утром.",
+      "photo": "assets/v3/photos/camiguin-white.jpg",
+      "links": [
+        {
+          "label": "Wikivoyage: Камигин",
+          "url": "https://en.wikivoyage.org/wiki/Camiguin",
+          "type": "guide"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.258,124.6555",
+          "type": "map"
+        }
+      ]
+    },
+    "camiguin-mantigue": {
+      "name": "Mantigue Island",
+      "type": "beach",
+      "coords": [
+        9.1722,
+        124.8243
+      ],
+      "desc": "Маленький остров с белым пляжем и морским заповедником: снорклинг, рыбы и черепахи. Лодки из Бенони или Махиноха.",
+      "photo": "assets/v3/photos/camiguin-mantigue.jpg",
+      "links": [
+        {
+          "label": "Wikipedia: Mantigue Island",
+          "url": "https://en.wikipedia.org/wiki/Mantigue_Island",
+          "type": "wiki"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.1722,124.8243",
+          "type": "map"
+        }
+      ]
+    },
+    "camiguin-sunken-cemetery": {
+      "name": "Sunken Cemetery",
+      "type": "must",
+      "coords": [
+        9.2068,
+        124.6328
+      ],
+      "desc": "Крест в море над затонувшим кладбищем у Катармана. Атмосферное место на закате; можно переплыть на лодке.",
+      "photo": "assets/v3/photos/camiguin-sunken.jpg",
+      "links": [
+        {
+          "label": "Wikipedia: Sunken Cemetery",
+          "url": "https://en.wikipedia.org/wiki/Sunken_Cemetery",
+          "type": "wiki"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.2068,124.6328",
+          "type": "map"
+        }
+      ]
+    },
+    "camiguin-guiob": {
+      "name": "Руины церкви Гуи-об",
+      "type": "offbeat",
+      "coords": [
+        9.2019,
+        124.6346
+      ],
+      "desc": "Остатки старой церкви и колокольни рядом с Sunken Cemetery. Тихо и уважительно; не лазить по стенам.",
+      "links": [
+        {
+          "label": "Wikivoyage: Камигин",
+          "url": "https://en.wikivoyage.org/wiki/Camiguin",
+          "type": "guide"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.2019,124.6346",
+          "type": "map"
+        }
+      ]
+    },
+    "camiguin-tuasan": {
+      "name": "Водопад Туасан",
+      "type": "offbeat",
+      "coords": [
+        9.1768,
+        124.681
+      ],
+      "desc": "Мощный водопад с купанием в прохладной воде. Дорога занимает часть дня, зато здесь меньше людей, чем у популярных источников.",
+      "photo": "assets/v3/photos/camiguin-tuasan.jpg",
+      "links": [
+        {
+          "label": "Wikivoyage: Камигин",
+          "url": "https://en.wikivoyage.org/wiki/Camiguin",
+          "type": "guide"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.1768,124.681",
+          "type": "map"
+        }
+      ]
+    }
+  },
+  "cebu": {
+    "cebu-kawasan": {
+      "name": "Kawasan Falls",
+      "type": "must",
+      "coords": [
+        9.8,
+        123.375
+      ],
+      "desc": "Классический каньонинг с прыжками, природными горками и водопадом. Популярное место, лучше выезжать рано утром.",
+      "photo": "assets/v3/photos/cebu-kawasan.jpg",
+      "links": [
+        {
+          "label": "Wikipedia: Kawasan Falls",
+          "url": "https://en.wikipedia.org/wiki/Kawasan_Falls",
+          "type": "wiki"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.8,123.375",
+          "type": "map"
+        }
+      ]
+    },
+    "cebu-moalboal": {
+      "name": "Moalboal / Panagsama",
+      "type": "beach",
+      "coords": [
+        9.9495,
+        123.3658
+      ],
+      "desc": "Снорклинг прямо с берега: стаи сардин, черепахи и риф. Маску и трубку можно взять напрокат рядом.",
+      "photo": "assets/v3/photos/cebu-moalboal.jpg",
+      "links": [
+        {
+          "label": "Wikipedia: Moalboal",
+          "url": "https://en.wikipedia.org/wiki/Moalboal",
+          "type": "wiki"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.9495,123.3658",
+          "type": "map"
+        }
+      ]
+    },
+    "cebu-osmena": {
+      "name": "Осменья-Пик",
+      "type": "must",
+      "coords": [
+        9.8202,
+        123.4424
+      ],
+      "desc": "Зелёные холмы и смотровая площадка над югом Себу. Подъём около 30 минут; особенно красиво на рассвете и закате.",
+      "photo": "assets/v3/photos/cebu-osmena.jpg",
+      "links": [
+        {
+          "label": "Wikipedia: Dalaguete",
+          "url": "https://en.wikipedia.org/wiki/Dalaguete",
+          "type": "wiki"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.8202,123.4424",
+          "type": "map"
+        }
+      ]
+    },
+    "cebu-alegria": {
+      "name": "Алегрия",
+      "type": "offbeat",
+      "coords": [
+        9.7167,
+        123.3333
+      ],
+      "desc": "Тихий прибрежный муниципалитет и отправная точка для каньонинга Wonderfalls. Меньше туристов, чем в Кавасане.",
+      "links": [
+        {
+          "label": "Wikipedia: Alegria",
+          "url": "https://en.wikipedia.org/wiki/Alegria,_Cebu",
+          "type": "wiki"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.7167,123.3333",
+          "type": "map"
+        }
+      ]
+    },
+    "cebu-lambug": {
+      "name": "Lambug Beach",
+      "type": "beach",
+      "coords": [
+        9.868,
+        123.365
+      ],
+      "desc": "Тихий пляж в Бадиане с мягким песком и прозрачной водой. Инфраструктура скромная, зато мало людей.",
+      "links": [
+        {
+          "label": "Wikipedia: Badian",
+          "url": "https://en.wikipedia.org/wiki/Badian",
+          "type": "wiki"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.868,123.365",
+          "type": "map"
+        }
+      ]
+    },
+    "cebu-zaragosa": {
+      "name": "Zaragosa Island",
+      "type": "beach",
+      "coords": [
+        9.884,
+        123.3786
+      ],
+      "desc": "Маленький песчаный островок недалеко от Бадиана: лодка, снорклинг и минимум людей. Зависит от погоды и прилива.",
+      "links": [
+        {
+          "label": "Wikipedia: Badian",
+          "url": "https://en.wikipedia.org/wiki/Badian",
+          "type": "wiki"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.884,123.3786",
+          "type": "map"
+        }
+      ]
+    },
+    "cebu-badian-highlands": {
+      "name": "Badian Highlands",
+      "type": "offbeat",
+      "coords": [
+        9.85,
+        123.39
+      ],
+      "desc": "Зелёные холмы и смотровые площадки над югом Себу. Хорошо для заката и короткой остановки по дороге.",
+      "photo": "assets/v3/photos/cebu-badian.jpg",
+      "links": [
+        {
+          "label": "Wikipedia: Badian",
+          "url": "https://en.wikipedia.org/wiki/Badian",
+          "type": "wiki"
+        },
+        {
+          "label": "Карта",
+          "url": "https://www.google.com/maps/search/?api=1&query=9.85,123.39",
+          "type": "map"
+        }
+      ]
+    }
   }
 };

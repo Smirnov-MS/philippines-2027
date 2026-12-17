@@ -11,8 +11,9 @@
   const SLOT_NAMES = { morning: 'Утро', day: 'День', evening: 'Вечер', night: 'Ночь' };
   const SLOT_TIMES = { morning: '06–12', day: '12–17', evening: '17–21', night: '21–06' };
   const TYPE_NAMES = { beach: 'Пляж / вода', must: 'Must see', offbeat: 'Необычное', food: 'Еда / город' };
-  const GROUP_NAMES = { bohol: 'Бохол / Панглао', coron: 'Корон', elnido: 'Эль-Нидо', portbarton: 'Порт-Бартон', sanvicente: 'Сан-Висенте', manila: 'Манила' };
-  const ISLAND_LABELS = { bohol: 'Панглао', coron: 'Корон', elnido: 'Палаван', manila: 'Манила' };
+  const GROUP_NAMES = { bohol: 'Бохол / Панглао', coron: 'Корон', elnido: 'Эль-Нидо', portbarton: 'Порт-Бартон', sanvicente: 'Сан-Висенте', camiguin: 'Камигин', cebu: 'Себу-юг', siquijor: 'Сикихор', manila: 'Манила' };
+  const ISLAND_LABELS = { bohol: 'Панглао', coron: 'Корон', elnido: 'Палаван', cebu: 'Себу-юг', camiguin: 'Камигин', siquijor: 'Сикихор', manila: 'Манила' };
+  const ISLAND_ORDER = ['coron', 'elnido', 'bohol', 'cebu', 'camiguin', 'siquijor', 'manila'];
   const STATE_KEY = 'ph_planner_v3_state';
 
   const DEFAULT_STATE = {
@@ -87,7 +88,7 @@
   }
   function allActivities() {
     const out = [];
-    ['bohol', 'coron', 'elnido', 'manila'].forEach(function (islandId) {
+    ISLAND_ORDER.forEach(function (islandId) {
       activitiesForIsland(islandId).forEach(function (a) { out.push(Object.assign({}, a, { island: islandId })); });
     });
     return out;
@@ -216,7 +217,7 @@
     const segs = tripSegments();
     const plan = buildPlan();
     const nights = totalNights();
-    const allIslands = ['bohol', 'coron', 'elnido', 'manila'];
+    const allIslands = ISLAND_ORDER;
     const hidden = allIslands.filter(function (id) { return state.order.indexOf(id) === -1; });
 
     let html = '<div class="flex-between" style="align-items:flex-end;flex-wrap:wrap">' +
@@ -410,11 +411,11 @@
   function renderIslands() {
     const el = $('#islands-content');
     if (!el) return;
-    const tabs = ['coron', 'elnido', 'bohol', 'manila'];
+    const tabs = ISLAND_ORDER;
     if (tabs.indexOf(state.islandTab) === -1) state.islandTab = 'coron';
     let html = '<div class="flex-between" style="align-items:flex-end;flex-wrap:wrap">' +
-      '<div><div class="section-kicker">Острова</div><h2 class="section-title">Четыре характера</h2>' +
-      '<p class="p-small" style="max-width:78ch">Активности выбираются отдельно для каждого острова. На Палаване набор зависит от базы: переключите её — карточки и календарь обновятся.</p></div>' +
+      '<div><div class="section-kicker">Острова</div><h2 class="section-title">Семь характеров</h2>' +
+      '<p class="p-small" style="max-width:78ch">Корон, Палаван, Бохол, Себу-юг, Камигин, Сикихор и Манила. Активности выбираются отдельно для каждого направления; на Палаване набор зависит от базы.</p></div>' +
       badge(totalNights() ? nightsWord(totalNights()) : 'маршрут не собран', 'badge-emerald') + '</div>' +
       '<div class="island-tabs mt-2">' + tabs.map(function (id) {
         return '<button class="island-tab ' + (state.islandTab === id ? 'active' : '') + '" data-island-tab="' + id + '">' + esc(D.islands[id].short) + '</button>';
@@ -602,8 +603,9 @@
   function drawRouteLine() {
     if (!map) return;
     if (routeLayer) { routeLayer.remove(); routeLayer = null; }
-    const centers = { coron: [12.0, 120.2], elnido: [11.18, 119.39], bohol: [9.58, 123.78], manila: [14.59, 120.98] };
-    const latlngs = state.order.filter(function (id) { return activeNights(id) > 0 && centers[id]; }).map(function (id) { return centers[id]; });
+    const latlngs = state.order.filter(function (id) {
+      return activeNights(id) > 0 && D.islands[id] && D.islands[id].mapCenter;
+    }).map(function (id) { return D.islands[id].mapCenter; });
     if (latlngs.length > 1) {
       routeLayer = L.polyline(latlngs, { color: '#67e8f9', weight: 2, opacity: .7, dashArray: '6 8' }).addTo(map);
     }
